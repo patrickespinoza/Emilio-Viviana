@@ -44,11 +44,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#26351F]/60" />
+      <span className="h-2 w-2 rotate-45 border border-[#C8D4AE]" />
 
-      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
     </div>
   );
 }
@@ -65,7 +65,7 @@ export default function NuestraHistoria() {
         relative isolate
         w-full
         overflow-hidden
-        bg-[#C8D4AE]
+        bg-white
         px-5 py-20
         text-[#26351F]
         sm:px-8 sm:py-24
@@ -73,7 +73,7 @@ export default function NuestraHistoria() {
       "
     >
       {/* ======================================
-          MARCOS DECORATIVOS
+          MARCOS DECORATIVOS DE LA SECCIÓN
       ====================================== */}
 
       {/* MARCO EXTERIOR */}
@@ -82,7 +82,7 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#FCFCF7]/90
+          border border-[#C8D4AE]
           sm:inset-5
           md:inset-7
         "
@@ -94,7 +94,7 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#FCFCF7]/50
+          border border-[#C8D4AE]/60
           sm:inset-7
           md:inset-9
         "
@@ -137,8 +137,8 @@ export default function NuestraHistoria() {
               flex h-12 w-12
               items-center justify-center
               rounded-full
-              border border-[#FCFCF7]
-              bg-[#FCFCF7]
+              border border-[#C8D4AE]
+              bg-[#C8D4AE]
               text-[#26351F]
               sm:h-14 sm:w-14
             "
@@ -193,6 +193,7 @@ export default function NuestraHistoria() {
 
         {/* ======================================
             GALERÍA DE FOTOGRAFÍAS
+            FONDO BLANCO SIN MARCO VERDE
         ====================================== */}
 
         <motion.div
@@ -200,6 +201,7 @@ export default function NuestraHistoria() {
             relative
             mx-auto mt-10
             w-full max-w-4xl
+            bg-white
             sm:mt-14
           "
           initial={{
@@ -221,99 +223,18 @@ export default function NuestraHistoria() {
             ease: [0.22, 1, 0.36, 1],
           }}
         >
-          {/* MARCO BLANCO PRINCIPAL */}
+          {/* CONTENEDOR DEL CARRUSEL */}
 
           <div
             className="
               relative
-              border border-[#FCFCF7]
-              bg-[#FCFCF7]
-              p-3
-              sm:p-5
-              md:p-6
+              w-full
+              overflow-hidden
+              bg-white
+              text-[#26351F]
             "
           >
-            {/* MARCO INTERIOR */}
-
-            <div
-              className="
-                pointer-events-none
-                absolute inset-[6px]
-                border border-[#C8D4AE]
-                sm:inset-2
-                md:inset-3
-              "
-            />
-
-            {/* ESQUINA SUPERIOR IZQUIERDA */}
-
-            <span
-              className="
-                pointer-events-none
-                absolute left-[6px] top-[6px]
-                h-6 w-6
-                border-l border-t
-                border-[#C8D4AE]
-                sm:left-2 sm:top-2
-                md:left-3 md:top-3
-              "
-            />
-
-            {/* ESQUINA SUPERIOR DERECHA */}
-
-            <span
-              className="
-                pointer-events-none
-                absolute right-[6px] top-[6px]
-                h-6 w-6
-                border-r border-t
-                border-[#C8D4AE]
-                sm:right-2 sm:top-2
-                md:right-3 md:top-3
-              "
-            />
-
-            {/* ESQUINA INFERIOR IZQUIERDA */}
-
-            <span
-              className="
-                pointer-events-none
-                absolute bottom-[6px] left-[6px]
-                h-6 w-6
-                border-b border-l
-                border-[#C8D4AE]
-                sm:bottom-2 sm:left-2
-                md:bottom-3 md:left-3
-              "
-            />
-
-            {/* ESQUINA INFERIOR DERECHA */}
-
-            <span
-              className="
-                pointer-events-none
-                absolute bottom-[6px] right-[6px]
-                h-6 w-6
-                border-b border-r
-                border-[#C8D4AE]
-                sm:bottom-2 sm:right-2
-                md:bottom-3 md:right-3
-              "
-            />
-
-            {/* CARRUSEL */}
-
-            <div
-              className="
-                relative z-10
-                w-full
-                overflow-hidden
-                bg-[#FCFCF7]
-                text-[#26351F]
-              "
-            >
-              <Carousel />
-            </div>
+            <Carousel />
           </div>
         </motion.div>
 
@@ -339,7 +260,7 @@ export default function NuestraHistoria() {
           <span
             className="
               h-px w-16
-              bg-[#26351F]/40
+              bg-[#C8D4AE]
             "
           />
 

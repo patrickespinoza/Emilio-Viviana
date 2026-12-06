@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState, useRef } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -9,7 +8,6 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const images = [
   "/Carrusel01v.jpeg",
   "/Carrusel02.jpeg",
-  "/Carrusel03.jpeg",
   "/Carrusel04.jpeg",
   "/Carrusel05.jpeg",
 ];
@@ -84,13 +82,12 @@ const Carousel = () => {
         max-w-[460px]
         flex-col
         items-center
+        bg-white
       "
       onMouseEnter={() => setPausado(true)}
       onMouseLeave={() => setPausado(false)}
     >
-      {/* ======================================
-          CONTENEDOR VERTICAL
-      ====================================== */}
+      {/* CONTENEDOR VERTICAL */}
 
       <div
         className="
@@ -98,7 +95,7 @@ const Carousel = () => {
           aspect-[3/4]
           w-full
           overflow-hidden
-          bg-[#FCFCF7]
+          bg-white
           touch-pan-y
         "
         onTouchStart={handleTouchStart}
@@ -107,13 +104,12 @@ const Carousel = () => {
           touchStart.current = null;
         }}
       >
-        {/* ======================================
-            FOTOGRAFÍAS
-        ====================================== */}
+        {/* FOTOGRAFÍAS */}
 
         <div
           className="
             flex h-full w-full
+            bg-white
             transition-transform
             duration-700
             ease-in-out
@@ -131,6 +127,7 @@ const Carousel = () => {
                 shrink-0
                 items-center
                 justify-center
+                bg-white
               "
             >
               <img
@@ -148,9 +145,7 @@ const Carousel = () => {
           ))}
         </div>
 
-        {/* ======================================
-            BOTÓN ANTERIOR
-        ====================================== */}
+        {/* BOTÓN ANTERIOR */}
 
         <button
           type="button"
@@ -164,12 +159,12 @@ const Carousel = () => {
             -translate-y-1/2
             items-center justify-center
             rounded-full
-            border border-[#FCFCF7]/60
-            bg-[#454F30]/85
-            text-[#FCFCF7]
+            border border-white
+            bg-[#C8D4AE]
+            text-[#26351F]
             transition-colors
             duration-300
-            hover:bg-[#626E45]
+            hover:bg-[#E5EAD9]
             sm:left-4
             sm:h-11 sm:w-11
           "
@@ -180,9 +175,7 @@ const Carousel = () => {
           />
         </button>
 
-        {/* ======================================
-            BOTÓN SIGUIENTE
-        ====================================== */}
+        {/* BOTÓN SIGUIENTE */}
 
         <button
           type="button"
@@ -196,12 +189,12 @@ const Carousel = () => {
             -translate-y-1/2
             items-center justify-center
             rounded-full
-            border border-[#FCFCF7]/60
-            bg-[#454F30]/85
-            text-[#FCFCF7]
+            border border-white
+            bg-[#C8D4AE]
+            text-[#26351F]
             transition-colors
             duration-300
-            hover:bg-[#626E45]
+            hover:bg-[#E5EAD9]
             sm:right-4
             sm:h-11 sm:w-11
           "
@@ -213,9 +206,7 @@ const Carousel = () => {
         </button>
       </div>
 
-      {/* ======================================
-          INDICADORES
-      ====================================== */}
+      {/* INDICADORES */}
 
       <div
         className="
@@ -246,8 +237,8 @@ const Carousel = () => {
                 duration-500
                 ${
                   index === i
-                    ? "w-6 bg-[#454F30]"
-                    : "w-[6px] bg-[#D5DCC3]"
+                    ? "w-6 bg-[#26351F]"
+                    : "w-[6px] bg-[#C8D4AE]"
                 }
               `}
             />
@@ -255,16 +246,14 @@ const Carousel = () => {
         ))}
       </div>
 
-      {/* ======================================
-          NÚMERO DE FOTOGRAFÍA
-      ====================================== */}
+      {/* NÚMERO DE FOTOGRAFÍA */}
 
       <p
         className="
-          mt-1
+          mt-1 mb-3
           text-[10px]
           tracking-[0.25em]
-          text-[#626E45]
+          text-[#26351F]
         "
         style={{
           fontFamily: "'Montserrat', sans-serif",
