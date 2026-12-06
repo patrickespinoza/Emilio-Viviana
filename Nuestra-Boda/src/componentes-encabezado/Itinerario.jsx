@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -29,7 +28,7 @@ const events = [
   {
     time: "6:50",
     period: "p. m.",
-    title: "Comida",
+    title: "Cena",
     icon: UtensilsCrossed,
   },
   {
@@ -45,6 +44,18 @@ const events = [
     icon: Heart,
   },
 ];
+
+// ==========================================
+// TIPOGRAFÍAS
+// ==========================================
+
+const FUENTE_SERIF = {
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+};
+
+const FUENTE_TEXTO = {
+  fontFamily: "'Montserrat', sans-serif",
+};
 
 // ==========================================
 // ANIMACIONES
@@ -66,74 +77,6 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#78895F"
-        strokeWidth="1.4"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            {/* HOJA IZQUIERDA */}
-
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#A8B68C"
-              }
-              stroke="#78895F"
-              strokeWidth="0.5"
-            />
-
-            {/* HOJA DERECHA */}
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#92A779"
-              }
-              stroke="#626E45"
-              strokeWidth="0.5"
-            />
-
-            {/* NERVADURAS */}
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#FCFCF7"
-              strokeWidth="0.7"
-              opacity="0.65"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
@@ -143,28 +86,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span
-        className="
-          h-px w-12
-          bg-[#92A779]
-          sm:w-20
-        "
-      />
+      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
 
-      <span
-        className="
-          h-2 w-2 rotate-45
-          border border-[#78895F]
-        "
-      />
+      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
 
-      <span
-        className="
-          h-px w-12
-          bg-[#92A779]
-          sm:w-20
-        "
-      />
+      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
     </div>
   );
 }
@@ -182,6 +108,7 @@ const ItinerarioPremium = () => {
         w-full overflow-hidden
         bg-[#FCFCF7]
         px-5 py-20
+        text-[#26351F]
         sm:px-8 sm:py-24
         md:py-28
       "
@@ -190,49 +117,27 @@ const ItinerarioPremium = () => {
           MARCOS DECORATIVOS
       ====================================== */}
 
+      {/* MARCO EXTERIOR */}
+
       <div
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#92A779]/50
+          border border-[#92A779]/70
           sm:inset-5
           md:inset-7
         "
       />
 
+      {/* MARCO INTERIOR */}
+
       <div
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#92A779]/20
+          border border-[#92A779]/30
           sm:inset-7
           md:inset-9
-        "
-      />
-
-      {/* ======================================
-          DECORACIONES BOTÁNICAS
-      ====================================== */}
-
-      <RamaOlivo
-        className="
-          absolute -left-12 -top-14
-          w-[175px]
-          rotate-90
-          opacity-75
-          sm:w-[220px]
-          md:w-[300px]
-        "
-      />
-
-      <RamaOlivo
-        className="
-          absolute -bottom-14 -right-12
-          w-[175px]
-          -rotate-90
-          opacity-75
-          sm:w-[220px]
-          md:w-[300px]
         "
       />
 
@@ -263,18 +168,18 @@ const ItinerarioPremium = () => {
             text-center
           "
         >
+          {/* SUBTÍTULO */}
+
           <p
             className="
               text-[9px]
               uppercase
               tracking-[0.3em]
-              text-[#78895F]
+              text-[#26351F]
               sm:text-[10px]
               sm:tracking-[0.4em]
             "
-            style={{
-              fontFamily: "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             Programa de celebración
           </p>
@@ -287,14 +192,11 @@ const ItinerarioPremium = () => {
               text-[3.2rem]
               font-normal
               leading-none
-              text-[#454F30]
+              text-[#26351F]
               sm:text-6xl
               md:text-7xl
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             Itinerario
           </h2>
@@ -314,14 +216,11 @@ const ItinerarioPremium = () => {
               text-[1.3rem]
               italic
               leading-relaxed
-              text-[#626E45]
+              text-[#26351F]
               sm:max-w-xl
               sm:text-[1.5rem]
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             Cada momento ha sido preparado
             para compartirlo contigo.
@@ -368,7 +267,7 @@ const ItinerarioPremium = () => {
                       left-[33.5px]
                       top-[34px]
                       w-px
-                      bg-[#92A779]/70
+                      bg-[#92A779]
                       sm:bottom-[-43px]
                       sm:left-[42.5px]
                       sm:top-[43px]
@@ -377,7 +276,7 @@ const ItinerarioPremium = () => {
                 )}
 
                 {/* ==================================
-                    ICONO
+                    ICONO DEL EVENTO
                 ================================== */}
 
                 <motion.div
@@ -403,8 +302,8 @@ const ItinerarioPremium = () => {
                     items-center justify-center
                     rounded-full
                     border border-[#92A779]
-                    bg-[#FCFCF7]
-                    text-[#626E45]
+                    bg-[#92A779]
+                    text-[#26351F]
                     sm:h-[86px] sm:w-[86px]
                   "
                 >
@@ -454,7 +353,7 @@ const ItinerarioPremium = () => {
                     className="
                       flex items-baseline
                       gap-2
-                      text-[#626E45]
+                      text-[#26351F]
                     "
                   >
                     <span
@@ -464,10 +363,7 @@ const ItinerarioPremium = () => {
                         leading-none
                         sm:text-[2.2rem]
                       "
-                      style={{
-                        fontFamily:
-                          "'Cormorant Garamond', Georgia, serif",
-                      }}
+                      style={FUENTE_SERIF}
                     >
                       {event.time}
                     </span>
@@ -478,10 +374,7 @@ const ItinerarioPremium = () => {
                         tracking-[0.12em]
                         sm:text-[11px]
                       "
-                      style={{
-                        fontFamily:
-                          "'Montserrat', sans-serif",
-                      }}
+                      style={FUENTE_TEXTO}
                     >
                       {event.period}
                     </span>
@@ -495,14 +388,11 @@ const ItinerarioPremium = () => {
                       text-[1.8rem]
                       font-normal
                       leading-tight
-                      text-[#454F30]
+                      text-[#26351F]
                       sm:text-[2.3rem]
                       md:text-[2.5rem]
                     "
-                    style={{
-                      fontFamily:
-                        "'Cormorant Garamond', Georgia, serif",
-                    }}
+                    style={FUENTE_SERIF}
                   >
                     {event.title}
                   </h3>
@@ -538,21 +428,23 @@ const ItinerarioPremium = () => {
             "
           />
 
+          {/* PRIMERA FRASE */}
+
           <p
             className="
               mt-6
               text-[9px]
               uppercase
               tracking-[0.4em]
-              text-[#78895F]
+              text-[#26351F]
               sm:text-[10px]
             "
-            style={{
-              fontFamily: "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             Te esperamos
           </p>
+
+          {/* SEGUNDA FRASE */}
 
           <p
             className="
@@ -561,17 +453,16 @@ const ItinerarioPremium = () => {
               text-[1.7rem]
               italic
               leading-tight
-              text-[#454F30]
+              text-[#26351F]
               sm:max-w-none
               sm:text-[2rem]
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             para celebrar juntos cada instante
           </p>
+
+          {/* SEPARADOR FINAL */}
 
           <div className="mt-7">
             <Separador />

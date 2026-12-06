@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -21,6 +20,10 @@ const DATOS_BANCARIOS = {
   titular: "Emilio De León",
   cuenta: "4189143335632942",
 };
+
+// ==========================================
+// TIPOGRAFÍAS
+// ==========================================
 
 const FUENTE_SERIF = {
   fontFamily: "'Cormorant Garamond', Georgia, serif",
@@ -50,68 +53,6 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#78895F"
-        strokeWidth="1.4"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#A8B68C"
-              }
-              stroke="#78895F"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#92A779"
-              }
-              stroke="#626E45"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#FCFCF7"
-              strokeWidth="0.7"
-              opacity="0.65"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
@@ -123,7 +64,7 @@ function Separador() {
     >
       <span className="h-px w-12 bg-[#92A779] sm:w-16" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#78895F]" />
+      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
 
       <span className="h-px w-12 bg-[#92A779] sm:w-16" />
     </div>
@@ -135,24 +76,18 @@ function Separador() {
 // ==========================================
 
 export default function Regalos() {
-  const [mostrarModal, setMostrarModal] =
-    useState(false);
-
-  const [copiado, setCopiado] =
-    useState(false);
-
-  const [errorCopia, setErrorCopia] =
-    useState(false);
+  const [mostrarModal, setMostrarModal] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+  const [errorCopia, setErrorCopia] = useState(false);
 
   // ==========================================
   // FORMATEAR NÚMERO
   // ==========================================
 
-  const cuentaFormateada =
-    DATOS_BANCARIOS.cuenta
-      .replace(/\D/g, "")
-      .replace(/(.{4})/g, "$1 ")
-      .trim();
+  const cuentaFormateada = DATOS_BANCARIOS.cuenta
+    .replace(/\D/g, "")
+    .replace(/(.{4})/g, "$1 ")
+    .trim();
 
   // ==========================================
   // COPIAR DATOS BANCARIOS
@@ -235,54 +170,32 @@ export default function Regalos() {
           w-full overflow-hidden
           bg-[#FCFCF7]
           px-6 py-20
-          text-[#454F30]
+          text-[#26351F]
           sm:px-8 sm:py-24
           md:py-28
         "
       >
-        {/* MARCOS DECORATIVOS */}
+        {/* MARCO EXTERIOR */}
 
         <div
           className="
             pointer-events-none
             absolute inset-3
-            border border-[#92A779]/50
+            border border-[#92A779]/70
             sm:inset-5
             md:inset-7
           "
         />
 
+        {/* MARCO INTERIOR */}
+
         <div
           className="
             pointer-events-none
             absolute inset-[18px]
-            border border-[#92A779]/20
+            border border-[#92A779]/30
             sm:inset-7
             md:inset-9
-          "
-        />
-
-        {/* DECORACIONES BOTÁNICAS */}
-
-        <RamaOlivo
-          className="
-            absolute -left-12 -top-14
-            w-[175px]
-            rotate-90
-            opacity-75
-            sm:w-[220px]
-            md:w-[300px]
-          "
-        />
-
-        <RamaOlivo
-          className="
-            absolute -bottom-14 -right-12
-            w-[175px]
-            -rotate-90
-            opacity-75
-            sm:w-[220px]
-            md:w-[300px]
           "
         />
 
@@ -312,13 +225,16 @@ export default function Regalos() {
               text-center
             "
           >
+            {/* ICONO */}
+
             <div
               className="
                 flex h-16 w-16
                 items-center justify-center
                 rounded-full
                 border border-[#92A779]
-                text-[#626E45]
+                bg-[#92A779]
+                text-[#26351F]
                 sm:h-[76px] sm:w-[76px]
               "
             >
@@ -328,13 +244,15 @@ export default function Regalos() {
               />
             </div>
 
+            {/* SUBTÍTULO */}
+
             <p
               className="
                 mt-6
                 text-[9px]
                 uppercase
                 tracking-[0.25em]
-                text-[#78895F]
+                text-[#26351F]
                 sm:text-[10px]
                 sm:tracking-[0.35em]
               "
@@ -343,12 +261,14 @@ export default function Regalos() {
               Un detalle para nuestro futuro
             </p>
 
+            {/* TÍTULO */}
+
             <h2
               className="
                 mt-4
                 text-[3rem]
                 font-normal leading-none
-                text-[#454F30]
+                text-[#26351F]
                 sm:text-6xl
                 md:text-7xl
               "
@@ -361,13 +281,15 @@ export default function Regalos() {
               <Separador />
             </div>
 
+            {/* DESCRIPCIÓN */}
+
             <p
               className="
                 mt-6
                 max-w-[350px]
                 text-[1.3rem]
                 italic leading-relaxed
-                text-[#626E45]
+                text-[#26351F]
                 sm:max-w-xl
                 sm:text-[1.5rem]
               "
@@ -389,7 +311,7 @@ export default function Regalos() {
               mx-auto mt-12
               grid w-full max-w-4xl
               grid-cols-1
-              divide-y divide-[#92A779]/40
+              divide-y divide-[#92A779]/50
               sm:mt-16
               md:grid-cols-2
               md:divide-x md:divide-y-0
@@ -422,25 +344,43 @@ export default function Regalos() {
                 className="
                   flex items-center
                   justify-center gap-4
-                  text-[#626E45]
+                  text-[#26351F]
                 "
               >
-                <Gift
-                  size={42}
-                  strokeWidth={1.05}
-                />
+                <div
+                  className="
+                    flex h-16 w-16
+                    items-center justify-center
+                    rounded-full
+                    bg-[#92A779]
+                  "
+                >
+                  <Gift
+                    size={30}
+                    strokeWidth={1.15}
+                  />
+                </div>
 
                 <span
                   className="
                     h-10 w-px
-                    bg-[#92A779]/50
+                    bg-[#92A779]/60
                   "
                 />
 
-                <Mail
-                  size={42}
-                  strokeWidth={1.05}
-                />
+                <div
+                  className="
+                    flex h-16 w-16
+                    items-center justify-center
+                    rounded-full
+                    bg-[#92A779]
+                  "
+                >
+                  <Mail
+                    size={30}
+                    strokeWidth={1.15}
+                  />
+                </div>
               </div>
 
               {/* TÍTULO */}
@@ -450,7 +390,7 @@ export default function Regalos() {
                   mt-6
                   text-[2.3rem]
                   font-normal leading-tight
-                  text-[#454F30]
+                  text-[#26351F]
                   sm:text-[2.7rem]
                 "
                 style={FUENTE_SERIF}
@@ -472,7 +412,7 @@ export default function Regalos() {
                   mt-5 max-w-[320px]
                   text-sm font-normal
                   leading-7
-                  text-[#626E45]
+                  text-[#26351F]
                 "
                 style={FUENTE_TEXTO}
               >
@@ -486,7 +426,7 @@ export default function Regalos() {
               <p
                 className="
                   mt-5 text-xl italic
-                  text-[#78895F]
+                  text-[#26351F]
                 "
                 style={FUENTE_SERIF}
               >
@@ -517,11 +457,20 @@ export default function Regalos() {
             >
               {/* ICONO */}
 
-              <Landmark
-                size={47}
-                strokeWidth={1.05}
-                className="text-[#626E45]"
-              />
+              <div
+                className="
+                  flex h-16 w-16
+                  items-center justify-center
+                  rounded-full
+                  bg-[#92A779]
+                  text-[#26351F]
+                "
+              >
+                <Landmark
+                  size={32}
+                  strokeWidth={1.15}
+                />
+              </div>
 
               {/* TÍTULO */}
 
@@ -530,7 +479,7 @@ export default function Regalos() {
                   mt-6
                   text-[2.3rem]
                   font-normal leading-tight
-                  text-[#454F30]
+                  text-[#26351F]
                   sm:text-[2.7rem]
                 "
                 style={FUENTE_SERIF}
@@ -552,7 +501,7 @@ export default function Regalos() {
                   mt-5 max-w-[320px]
                   text-sm font-normal
                   leading-7
-                  text-[#626E45]
+                  text-[#26351F]
                 "
                 style={FUENTE_TEXTO}
               >
@@ -573,16 +522,16 @@ export default function Regalos() {
                   inline-flex
                   items-center justify-center
                   gap-3
-                  border border-[#454F30]
-                  bg-[#454F30]
+                  border border-[#92A779]
+                  bg-[#92A779]
                   px-6 py-4
                   text-[10px]
                   font-medium uppercase
                   tracking-[0.15em]
-                  text-[#FCFCF7]
+                  text-[#26351F]
                   transition-colors
                   duration-300
-                  hover:bg-[#626E45]
+                  hover:bg-[#E5EAD9]
                 "
                 style={FUENTE_TEXTO}
               >
@@ -622,7 +571,7 @@ export default function Regalos() {
             <Heart
               size={22}
               strokeWidth={1.15}
-              className="text-[#78895F]"
+              className="text-[#26351F]"
             />
 
             <p
@@ -631,7 +580,7 @@ export default function Regalos() {
                 max-w-[340px]
                 text-[1.4rem]
                 italic leading-relaxed
-                text-[#454F30]
+                text-[#26351F]
                 sm:max-w-lg
                 sm:text-[1.7rem]
               "
@@ -680,7 +629,7 @@ export default function Regalos() {
                 overflow-hidden
                 border border-[#92A779]
                 bg-[#FCFCF7]
-                text-[#454F30]
+                text-[#26351F]
               "
               initial={{
                 opacity: 0,
@@ -731,10 +680,9 @@ export default function Regalos() {
                   rounded-full
                   border border-[#92A779]
                   bg-[#FCFCF7]
-                  text-[#454F30]
+                  text-[#26351F]
                   transition-colors
-                  hover:bg-[#454F30]
-                  hover:text-[#FCFCF7]
+                  hover:bg-[#92A779]
                 "
               >
                 <X
@@ -764,7 +712,8 @@ export default function Regalos() {
                     items-center justify-center
                     rounded-full
                     border border-[#92A779]
-                    text-[#626E45]
+                    bg-[#92A779]
+                    text-[#26351F]
                   "
                 >
                   <Landmark
@@ -779,7 +728,7 @@ export default function Regalos() {
                     text-[9px]
                     uppercase
                     tracking-[0.25em]
-                    text-[#78895F]
+                    text-[#26351F]
                   "
                   style={FUENTE_TEXTO}
                 >
@@ -792,7 +741,7 @@ export default function Regalos() {
                     mt-3
                     text-[2.6rem]
                     font-normal leading-none
-                    text-[#454F30]
+                    text-[#26351F]
                   "
                   style={FUENTE_SERIF}
                 >
@@ -811,10 +760,10 @@ export default function Regalos() {
                   className="
                     relative mt-8
                     overflow-hidden
-                    border border-[#626E45]
-                    bg-[#454F30]
+                    border border-[#92A779]
+                    bg-[#92A779]
                     px-5 py-7
-                    text-left text-[#FCFCF7]
+                    text-left text-[#26351F]
                     sm:px-7
                   "
                 >
@@ -824,7 +773,7 @@ export default function Regalos() {
                     className="
                       pointer-events-none
                       absolute inset-2
-                      border border-[#D5DCC3]/25
+                      border border-[#FCFCF7]/65
                     "
                   />
 
@@ -843,7 +792,7 @@ export default function Regalos() {
                           text-[9px]
                           uppercase
                           tracking-[0.25em]
-                          text-[#D5DCC3]
+                          text-[#26351F]
                         "
                         style={FUENTE_TEXTO}
                       >
@@ -865,7 +814,7 @@ export default function Regalos() {
                     <Landmark
                       size={26}
                       strokeWidth={1.2}
-                      className="text-[#D5DCC3]"
+                      className="text-[#26351F]"
                     />
                   </div>
 
@@ -877,7 +826,7 @@ export default function Regalos() {
                         text-[9px]
                         uppercase
                         tracking-[0.25em]
-                        text-[#D5DCC3]
+                        text-[#26351F]
                       "
                       style={FUENTE_TEXTO}
                     >
@@ -903,7 +852,7 @@ export default function Regalos() {
                     className="
                       relative mt-6
                       border-t
-                      border-[#D5DCC3]/25
+                      border-[#FCFCF7]/65
                       pt-5
                     "
                   >
@@ -912,7 +861,7 @@ export default function Regalos() {
                         text-[9px]
                         uppercase
                         tracking-[0.2em]
-                        text-[#D5DCC3]
+                        text-[#26351F]
                       "
                       style={FUENTE_TEXTO}
                     >
@@ -927,7 +876,7 @@ export default function Regalos() {
                         font-mono
                         text-[clamp(0.85rem,3.7vw,1.15rem)]
                         tracking-[0.04em]
-                        text-[#FCFCF7]
+                        text-[#26351F]
                       "
                     >
                       {cuentaFormateada}
@@ -950,10 +899,10 @@ export default function Regalos() {
                       text-[10px]
                       font-medium uppercase
                       tracking-[0.15em]
-                      text-[#454F30]
+                      text-[#26351F]
                       transition-colors
                       duration-300
-                      hover:bg-[#D5DCC3]
+                      hover:bg-[#E5EAD9]
                     "
                     style={FUENTE_TEXTO}
                   >
@@ -981,7 +930,7 @@ export default function Regalos() {
                   className="
                     mt-4 min-h-[18px]
                     text-xs
-                    text-[#626E45]
+                    text-[#26351F]
                   "
                   style={FUENTE_TEXTO}
                 >
@@ -999,7 +948,7 @@ export default function Regalos() {
                   strokeWidth={1.2}
                   className="
                     mx-auto mt-5
-                    text-[#78895F]
+                    text-[#26351F]
                   "
                 />
 
@@ -1009,7 +958,7 @@ export default function Regalos() {
                     max-w-xs
                     text-xl italic
                     leading-relaxed
-                    text-[#626E45]
+                    text-[#26351F]
                   "
                   style={FUENTE_SERIF}
                 >

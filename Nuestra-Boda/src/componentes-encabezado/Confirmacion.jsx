@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -46,68 +45,6 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO DECORATIVA
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#C3CCA7"
-        strokeWidth="1.4"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#C3CCA7"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#A8B68C"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#FCFCF7"
-              strokeWidth="0.6"
-              opacity="0.6"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
@@ -117,11 +54,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#D5DCC3] sm:w-20" />
+      <span className="h-px w-12 bg-[#FCFCF7] sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#D5DCC3]" />
+      <span className="h-2 w-2 rotate-45 border border-[#FCFCF7]" />
 
-      <span className="h-px w-12 bg-[#D5DCC3] sm:w-20" />
+      <span className="h-px w-12 bg-[#FCFCF7] sm:w-20" />
     </div>
   );
 }
@@ -136,20 +73,20 @@ const ESTILO_LABEL = `
   font-medium
   uppercase
   tracking-[0.18em]
-  text-[#626E45]
+  text-[#26351F]
 `;
 
 const ESTILO_INPUT = `
   w-full
-  border border-[#92A779]/60
+  border border-[#92A779]/70
   bg-[#FCFCF7]
   py-4 pl-12 pr-4
   text-base
-  text-[#454F30]
+  text-[#26351F]
   outline-none
   transition-colors
-  placeholder:text-[#78895F]/75
-  focus:border-[#454F30]
+  placeholder:text-[#26351F]/55
+  focus:border-[#26351F]
   disabled:opacity-60
 `;
 
@@ -346,9 +283,9 @@ export default function Confirmacion() {
       className="
         relative isolate
         w-full overflow-hidden
-        bg-[#454F30]
+        bg-[#92A779]
         px-6 py-20
-        text-[#FCFCF7]
+        text-[#26351F]
         sm:px-8 sm:py-24
         md:py-28
       "
@@ -361,7 +298,7 @@ export default function Confirmacion() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#D5DCC3]/40
+          border border-[#FCFCF7]/70
           sm:inset-5
           md:inset-7
         "
@@ -371,37 +308,13 @@ export default function Confirmacion() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#D5DCC3]/15
+          border border-[#FCFCF7]/35
           sm:inset-7
           md:inset-9
         "
       />
 
-      {/* ======================================
-          DECORACIONES BOTÁNICAS
-      ====================================== */}
-
-      <RamaOlivo
-        className="
-          absolute -left-12 -top-14
-          w-[175px]
-          rotate-90
-          opacity-65
-          sm:w-[220px]
-          md:w-[300px]
-        "
-      />
-
-      <RamaOlivo
-        className="
-          absolute -bottom-14 -right-12
-          w-[175px]
-          -rotate-90
-          opacity-65
-          sm:w-[220px]
-          md:w-[300px]
-        "
-      />
+      {/* CONTENIDO PRINCIPAL */}
 
       <div className="relative z-10 mx-auto w-full max-w-4xl">
 
@@ -430,7 +343,9 @@ export default function Confirmacion() {
               flex h-16 w-16
               items-center justify-center
               rounded-full
-              border border-[#D5DCC3]/70
+              border border-[#FCFCF7]
+              bg-[#FCFCF7]
+              text-[#26351F]
               sm:h-[76px]
               sm:w-[76px]
             "
@@ -449,7 +364,7 @@ export default function Confirmacion() {
               text-[9px]
               uppercase
               tracking-[0.25em]
-              text-[#D5DCC3]
+              text-[#26351F]
               sm:text-[10px]
             "
             style={FUENTE_TEXTO}
@@ -466,6 +381,7 @@ export default function Confirmacion() {
               text-[3rem]
               font-normal
               leading-[0.95]
+              text-[#26351F]
               sm:max-w-none
               sm:text-6xl
               md:text-7xl
@@ -488,7 +404,7 @@ export default function Confirmacion() {
               text-[1.35rem]
               italic
               leading-relaxed
-              text-[#FCFCF7]/90
+              text-[#26351F]
               sm:max-w-xl
               sm:text-[1.5rem]
             "
@@ -516,10 +432,10 @@ export default function Confirmacion() {
             relative
             mx-auto mt-10
             w-full max-w-[600px]
-            border border-[#D5DCC3]
+            border border-[#FCFCF7]
             bg-[#FCFCF7]
             px-5 py-9
-            text-[#454F30]
+            text-[#26351F]
             sm:mt-14
             sm:px-10 sm:py-12
           "
@@ -531,7 +447,7 @@ export default function Confirmacion() {
             className="
               pointer-events-none
               absolute inset-2
-              border border-[#92A779]/35
+              border border-[#92A779]/55
             "
           />
 
@@ -561,7 +477,7 @@ export default function Confirmacion() {
                     pointer-events-none
                     absolute left-4 top-1/2
                     -translate-y-1/2
-                    text-[#78895F]
+                    text-[#26351F]
                   "
                 />
 
@@ -589,7 +505,7 @@ export default function Confirmacion() {
                   mt-2
                   text-[11px]
                   leading-5
-                  text-[#626E45]
+                  text-[#26351F]/80
                 "
               >
                 Utiliza el mismo nombre completo
@@ -653,8 +569,8 @@ export default function Confirmacion() {
                         duration-300
                         ${
                           seleccionado
-                            ? "border-[#626E45] bg-[#626E45] text-[#FCFCF7]"
-                            : "border-[#92A779]/60 bg-[#FCFCF7] text-[#454F30] hover:bg-[#D5DCC3]/35"
+                            ? "border-[#26351F] bg-[#92A779] text-[#26351F]"
+                            : "border-[#92A779]/70 bg-[#FCFCF7] text-[#26351F] hover:bg-[#E5EAD9]"
                         }
                       `}
                     >
@@ -668,7 +584,7 @@ export default function Confirmacion() {
                           border
                           ${
                             seleccionado
-                              ? "border-[#D5DCC3]"
+                              ? "border-[#FCFCF7] bg-[#FCFCF7]"
                               : "border-[#92A779]"
                           }
                         `}
@@ -692,16 +608,12 @@ export default function Confirmacion() {
                         </span>
 
                         <span
-                          className={`
+                          className="
                             mt-1 block
                             text-[10px]
                             leading-4
-                            ${
-                              seleccionado
-                                ? "text-[#FCFCF7]/80"
-                                : "text-[#626E45]"
-                            }
-                          `}
+                            text-[#26351F]/85
+                          "
                         >
                           {opcion.texto}
                         </span>
@@ -715,7 +627,7 @@ export default function Confirmacion() {
 
             {/* ==================================
                 NÚMERO DE PERSONAS
-                CAMPO ABIERTO SIN LÍMITE
+                CAMPO ABIERTO SIN LÍMITE PREESTABLECIDO
             ================================== */}
 
             <AnimatePresence initial={false}>
@@ -756,7 +668,7 @@ export default function Confirmacion() {
                           pointer-events-none
                           absolute left-4 top-1/2
                           -translate-y-1/2
-                          text-[#78895F]
+                          text-[#26351F]
                         "
                       />
 
@@ -797,7 +709,7 @@ export default function Confirmacion() {
                         mt-2
                         text-[11px]
                         leading-5
-                        text-[#626E45]
+                        text-[#26351F]/80
                       "
                     >
                       Escribe el número total de
@@ -831,7 +743,7 @@ export default function Confirmacion() {
                   className="
                     pointer-events-none
                     absolute left-4 top-5
-                    text-[#78895F]
+                    text-[#26351F]
                   "
                 />
 
@@ -862,7 +774,7 @@ export default function Confirmacion() {
                   mt-2
                   text-right
                   text-[10px]
-                  text-[#78895F]
+                  text-[#26351F]/75
                 "
               >
                 {mensajeInvitado.length}/300
@@ -942,10 +854,10 @@ export default function Confirmacion() {
                       justify-center
                       gap-3
                       border border-[#92A779]
-                      bg-[#D5DCC3]/40
+                      bg-[#E5EAD9]
                       px-4 py-6
                       text-center
-                      text-[#454F30]
+                      text-[#26351F]
                     "
                   >
                     <div
@@ -954,8 +866,8 @@ export default function Confirmacion() {
                         items-center
                         justify-center
                         rounded-full
-                        bg-[#626E45]
-                        text-[#FCFCF7]
+                        bg-[#92A779]
+                        text-[#26351F]
                       "
                     >
                       <Check
@@ -1005,17 +917,18 @@ export default function Confirmacion() {
                 items-center
                 justify-center
                 gap-3
-                border border-[#454F30]
-                bg-[#454F30]
+                border border-[#92A779]
+                bg-[#92A779]
                 px-4 py-4
                 text-[10px]
                 font-medium
                 uppercase
                 tracking-[0.18em]
-                text-[#FCFCF7]
+                text-[#26351F]
                 transition-colors
                 duration-300
-                hover:bg-[#626E45]
+                hover:border-[#26351F]
+                hover:bg-[#E5EAD9]
                 disabled:cursor-not-allowed
                 disabled:opacity-60
               "
@@ -1051,7 +964,7 @@ export default function Confirmacion() {
                 text-xl
                 italic
                 leading-relaxed
-                text-[#626E45]
+                text-[#26351F]
               "
               style={FUENTE_SERIF}
             >
@@ -1083,7 +996,7 @@ export default function Confirmacion() {
             className="
               text-2xl
               italic
-              text-[#D5DCC3]
+              text-[#26351F]
             "
             style={FUENTE_SERIF}
           >
@@ -1094,7 +1007,7 @@ export default function Confirmacion() {
             className="
               mt-5
               text-[2.8rem]
-              text-[#FCFCF7]
+              text-[#26351F]
               sm:text-[3.5rem]
             "
             style={{

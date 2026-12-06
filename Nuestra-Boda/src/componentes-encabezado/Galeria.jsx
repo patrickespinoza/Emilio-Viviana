@@ -1,8 +1,19 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import { Heart } from "lucide-react";
 import Carousel from "./carrusel";
+
+// ==========================================
+// TIPOGRAFÍAS
+// ==========================================
+
+const FUENTE_SERIF = {
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+};
+
+const FUENTE_TEXTO = {
+  fontFamily: "'Montserrat', sans-serif",
+};
 
 // ==========================================
 // ANIMACIONES
@@ -24,74 +35,6 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO DECORATIVA
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#C3CCA7"
-        strokeWidth="1.5"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            {/* HOJA IZQUIERDA */}
-
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#C3CCA7"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.6"
-            />
-
-            {/* HOJA DERECHA */}
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#A8B68C"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.6"
-            />
-
-            {/* NERVADURAS */}
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#E2E5D5"
-              strokeWidth="0.6"
-              opacity="0.7"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
@@ -101,28 +44,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span
-        className="
-          h-px w-12
-          bg-[#D5DCC3]/65
-          sm:w-20
-        "
-      />
+      <span className="h-px w-12 bg-[#FCFCF7]/80 sm:w-20" />
 
-      <span
-        className="
-          h-2 w-2 rotate-45
-          border border-[#D5DCC3]
-        "
-      />
+      <span className="h-2 w-2 rotate-45 border border-[#FCFCF7]" />
 
-      <span
-        className="
-          h-px w-12
-          bg-[#D5DCC3]/65
-          sm:w-20
-        "
-      />
+      <span className="h-px w-12 bg-[#FCFCF7]/80 sm:w-20" />
     </div>
   );
 }
@@ -139,9 +65,9 @@ export default function NuestraHistoria() {
         relative isolate
         w-full
         overflow-hidden
-        bg-[#454F30]
+        bg-[#92A779]
         px-5 py-20
-        text-[#FCFCF7]
+        text-[#26351F]
         sm:px-8 sm:py-24
         md:py-28
       "
@@ -156,7 +82,7 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#D5DCC3]/40
+          border border-[#FCFCF7]/65
           sm:inset-5
           md:inset-7
         "
@@ -168,39 +94,9 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#D5DCC3]/15
+          border border-[#FCFCF7]/30
           sm:inset-7
           md:inset-9
-        "
-      />
-
-      {/* ======================================
-          DECORACIONES BOTÁNICAS
-      ====================================== */}
-
-      {/* RAMA SUPERIOR IZQUIERDA */}
-
-      <RamaOlivo
-        className="
-          absolute -left-12 -top-14
-          w-[165px]
-          rotate-90
-          opacity-65
-          sm:w-[220px]
-          md:w-[300px]
-        "
-      />
-
-      {/* RAMA INFERIOR DERECHA */}
-
-      <RamaOlivo
-        className="
-          absolute -bottom-14 -right-12
-          w-[165px]
-          -rotate-90
-          opacity-65
-          sm:w-[220px]
-          md:w-[300px]
         "
       />
 
@@ -223,7 +119,10 @@ export default function NuestraHistoria() {
           variants={fadeUp}
           initial="hidden"
           whileInView="show"
-          viewport={{ once: true, amount: 0.2 }}
+          viewport={{
+            once: true,
+            amount: 0.2,
+          }}
           className="
             mx-auto
             flex max-w-3xl
@@ -238,8 +137,8 @@ export default function NuestraHistoria() {
               flex h-12 w-12
               items-center justify-center
               rounded-full
-              border border-[#D5DCC3]/70
-              text-[#FCFCF7]
+              border border-[#FCFCF7]
+              text-[#26351F]
               sm:h-14 sm:w-14
             "
           >
@@ -249,29 +148,6 @@ export default function NuestraHistoria() {
             />
           </div>
 
-          {/* SUBTÍTULO */}
-
-          <p
-            className="
-              mt-6
-              max-w-[280px]
-              text-[9px]
-              uppercase
-              leading-relaxed
-              tracking-[0.25em]
-              text-[#D5DCC3]
-              sm:max-w-none
-              sm:text-[10px]
-              sm:tracking-[0.35em]
-            "
-            style={{
-              fontFamily:
-                "'Montserrat', sans-serif",
-            }}
-          >
-            Un recorrido por nuestros recuerdos
-          </p>
-
           {/* TÍTULO */}
 
           <h2
@@ -280,16 +156,13 @@ export default function NuestraHistoria() {
               text-[3rem]
               font-normal
               leading-none
-              text-[#FCFCF7]
+              text-[#26351F]
               sm:text-5xl
               md:text-6xl
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
-            Nuestra historia
+            Momentos Juntos
           </h2>
 
           {/* SEPARADOR */}
@@ -307,18 +180,13 @@ export default function NuestraHistoria() {
               text-[1.3rem]
               italic
               leading-relaxed
-              text-[#FCFCF7]/90
+              text-[#26351F]
               sm:max-w-xl
               sm:text-[1.5rem]
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
-            Cada imagen guarda un instante,
-            una sonrisa y un recuerdo que nos
-            trajo hasta aquí.
+            Lo prometí, lo cumpliré, toda mi vida te cuidaré.
           </p>
         </motion.div>
 
@@ -357,7 +225,7 @@ export default function NuestraHistoria() {
           <div
             className="
               relative
-              border border-[#D5DCC3]
+              border border-[#FCFCF7]
               bg-[#FCFCF7]
               p-3
               sm:p-5
@@ -370,7 +238,7 @@ export default function NuestraHistoria() {
               className="
                 pointer-events-none
                 absolute inset-[6px]
-                border border-[#92A779]/50
+                border border-[#92A779]/60
                 sm:inset-2
                 md:inset-3
               "
@@ -384,7 +252,7 @@ export default function NuestraHistoria() {
                 absolute left-[6px] top-[6px]
                 h-6 w-6
                 border-l border-t
-                border-[#626E45]
+                border-[#92A779]
                 sm:left-2 sm:top-2
                 md:left-3 md:top-3
               "
@@ -398,7 +266,7 @@ export default function NuestraHistoria() {
                 absolute right-[6px] top-[6px]
                 h-6 w-6
                 border-r border-t
-                border-[#626E45]
+                border-[#92A779]
                 sm:right-2 sm:top-2
                 md:right-3 md:top-3
               "
@@ -412,7 +280,7 @@ export default function NuestraHistoria() {
                 absolute bottom-[6px] left-[6px]
                 h-6 w-6
                 border-b border-l
-                border-[#626E45]
+                border-[#92A779]
                 sm:bottom-2 sm:left-2
                 md:bottom-3 md:left-3
               "
@@ -426,7 +294,7 @@ export default function NuestraHistoria() {
                 absolute bottom-[6px] right-[6px]
                 h-6 w-6
                 border-b border-r
-                border-[#626E45]
+                border-[#92A779]
                 sm:bottom-2 sm:right-2
                 md:bottom-3 md:right-3
               "
@@ -440,7 +308,7 @@ export default function NuestraHistoria() {
                 w-full
                 overflow-hidden
                 bg-[#FCFCF7]
-                text-[#454F30]
+                text-[#26351F]
               "
             >
               <Carousel />
@@ -470,7 +338,7 @@ export default function NuestraHistoria() {
           <span
             className="
               h-px w-16
-              bg-[#D5DCC3]/65
+              bg-[#FCFCF7]/80
             "
           />
 
@@ -483,14 +351,11 @@ export default function NuestraHistoria() {
               uppercase
               leading-relaxed
               tracking-[0.25em]
-              text-[#D5DCC3]
+              text-[#26351F]
               sm:text-[10px]
               sm:tracking-[0.35em]
             "
-            style={{
-              fontFamily:
-                "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             Y lo mejor de nuestra historia
           </p>
@@ -503,14 +368,11 @@ export default function NuestraHistoria() {
               text-[2rem]
               italic
               leading-tight
-              text-[#FCFCF7]
+              text-[#26351F]
               sm:text-[2.4rem]
               md:text-[2.8rem]
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             apenas está por comenzar
           </p>

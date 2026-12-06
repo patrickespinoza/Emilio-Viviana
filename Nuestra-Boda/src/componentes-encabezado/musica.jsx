@@ -1,4 +1,3 @@
-
 import React, { useRef, useState, useEffect } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Volume2, VolumeX, Pause, Play } from "lucide-react";
@@ -14,57 +13,6 @@ const CONFIG_MUSICA = {
 };
 
 // ==========================================
-// RAMA DE OLIVO DECORATIVA
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      className={`pointer-events-none ${className}`}
-      aria-hidden="true"
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#C3CCA7"
-        strokeWidth="1.5"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={i % 2 === 0 ? "#92A779" : "#C3CCA7"}
-              stroke="#D5DCC3"
-              strokeWidth="0.6"
-            />
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={i % 2 === 0 ? "#78895F" : "#A8B68C"}
-              stroke="#D5DCC3"
-              strokeWidth="0.6"
-            />
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#E2E5D5"
-              strokeWidth="0.6"
-              opacity="0.7"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // DISCO DE VINILO
 // ==========================================
 
@@ -73,6 +21,7 @@ function DiscoVinilo() {
     <div className="relative mx-auto h-[170px] w-[170px] sm:h-[210px] sm:w-[210px]">
 
       {/* DISCO GIRATORIO */}
+
       <motion.div
         animate={{ rotate: 360 }}
         transition={{
@@ -84,11 +33,12 @@ function DiscoVinilo() {
           absolute inset-0
           overflow-hidden
           rounded-full
-          border border-[#D5DCC3]/70
+          border border-[#FCFCF7]/70
           bg-[#171B12]
         "
       >
         {/* SURCOS DEL VINILO */}
+
         {Array.from({ length: 15 }, (_, i) => (
           <div
             key={i}
@@ -100,6 +50,7 @@ function DiscoVinilo() {
         ))}
 
         {/* REFLEJO DEL VINILO */}
+
         <div
           className="absolute inset-0 rounded-full"
           style={{
@@ -109,6 +60,7 @@ function DiscoVinilo() {
         />
 
         {/* ETIQUETA CENTRAL */}
+
         <div
           className="
             absolute left-1/2 top-1/2
@@ -116,25 +68,15 @@ function DiscoVinilo() {
             -translate-x-1/2 -translate-y-1/2
             items-center justify-center
             rounded-full
-            border border-[#A8B68C]
-            bg-[#E5E5D2]
+            border border-[#FCFCF7]
+            bg-[#92A779]
           "
         >
-          <div className="absolute inset-[7px] rounded-full border border-[#626E45]/40" />
+          <div className="absolute inset-[7px] rounded-full border border-[#FCFCF7]/60" />
 
           <div className="h-2.5 w-2.5 rounded-full bg-[#171B12]" />
         </div>
       </motion.div>
-
-      {/* RAMA SOBRE EL DISCO */}
-      <RamaOlivo
-        className="
-          absolute -bottom-3 -right-9
-          z-10 w-[105px]
-          rotate-[12deg]
-          sm:w-[125px]
-        "
-      />
     </div>
   );
 }
@@ -165,7 +107,7 @@ function OndasMusicales() {
             delay: i * 0.07,
             ease: "easeInOut",
           }}
-          className="w-px origin-center bg-[#D5DCC3]"
+          className="w-px origin-center bg-[#FCFCF7]"
           style={{ height: altura }}
         />
       ))}
@@ -323,9 +265,9 @@ export default function Musica({ onContinuar }) {
               fixed inset-0 z-[9999]
               flex items-center justify-center
               overflow-hidden
-              bg-[#454F30]
+              bg-[#92A779]
               px-4 py-5
-              text-[#FCFCF7]
+              text-[#26351F]
             "
           >
             {/* MARCO EXTERIOR */}
@@ -334,29 +276,8 @@ export default function Musica({ onContinuar }) {
               className="
                 pointer-events-none
                 absolute inset-3
-                border border-[#D5DCC3]/35
+                border border-[#FCFCF7]/65
                 sm:inset-6
-              "
-            />
-
-            {/* DECORACIÓN INFERIOR IZQUIERDA */}
-
-            <RamaOlivo
-              className="
-                absolute -bottom-12 -left-9
-                w-[155px] opacity-70
-                sm:w-[250px]
-              "
-            />
-
-            {/* DECORACIÓN SUPERIOR DERECHA */}
-
-            <RamaOlivo
-              className="
-                absolute -right-9 -top-12
-                w-[155px] rotate-180
-                opacity-70
-                sm:w-[250px]
               "
             />
 
@@ -380,9 +301,11 @@ export default function Musica({ onContinuar }) {
                   mb-3
                   text-[9px] uppercase
                   tracking-[0.35em]
-                  text-[#D5DCC3]
+                  text-[#26351F]
                 "
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
               >
                 Bienvenidos
               </p>
@@ -396,7 +319,8 @@ export default function Musica({ onContinuar }) {
                   sm:text-[32px]
                 "
                 style={{
-                  fontFamily: "'Cormorant Garamond', Georgia, serif",
+                  fontFamily:
+                    "'Cormorant Garamond', Georgia, serif",
                 }}
               >
                 Abre la invitación
@@ -426,9 +350,9 @@ export default function Musica({ onContinuar }) {
                   rounded-full
                   border border-[#FCFCF7]
                   bg-[#FCFCF7]
-                  text-[#454F30]
+                  text-[#26351F]
                   transition-colors
-                  hover:bg-[#D5DCC3]
+                  hover:bg-[#E5EAD9]
                 "
               >
                 <Play
@@ -443,9 +367,11 @@ export default function Musica({ onContinuar }) {
                 className="
                   mt-3 text-[9px]
                   uppercase tracking-[0.25em]
-                  text-[#D5DCC3]
+                  text-[#26351F]
                 "
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
               >
                 Toca para entrar
               </p>
@@ -464,17 +390,20 @@ export default function Musica({ onContinuar }) {
                 className="
                   mt-2 flex items-center
                   justify-center gap-2
-                  border-b border-[#D5DCC3]/40
+                  border-b border-[#26351F]/40
                   pb-1.5
                   text-[10px]
                   tracking-wide
-                  text-[#D5DCC3]
+                  text-[#26351F]
                   transition-colors
-                  hover:text-white
+                  hover:text-black
                 "
-                style={{ fontFamily: "'Montserrat', sans-serif" }}
+                style={{
+                  fontFamily: "'Montserrat', sans-serif",
+                }}
               >
                 <VolumeX size={13} strokeWidth={1.3} />
+
                 Continuar sin música
               </button>
 
@@ -484,7 +413,7 @@ export default function Musica({ onContinuar }) {
                 className="
                   mt-5 text-[34px]
                   leading-none
-                  text-[#FCFCF7]
+                  text-[#26351F]
                   sm:mt-7 sm:text-[43px]
                 "
                 style={{
@@ -497,11 +426,11 @@ export default function Musica({ onContinuar }) {
               {/* SEPARADOR CLÁSICO */}
 
               <div className="mt-4 flex items-center gap-3">
-                <span className="h-px w-10 bg-[#D5DCC3]/60" />
+                <span className="h-px w-10 bg-[#FCFCF7]/80" />
 
-                <span className="h-1.5 w-1.5 rotate-45 border border-[#D5DCC3]" />
+                <span className="h-1.5 w-1.5 rotate-45 border border-[#FCFCF7]" />
 
-                <span className="h-px w-10 bg-[#D5DCC3]/60" />
+                <span className="h-px w-10 bg-[#FCFCF7]/80" />
               </div>
             </motion.div>
           </motion.div>
@@ -518,7 +447,10 @@ export default function Musica({ onContinuar }) {
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -20 }}
-            transition={{ duration: 0.7, delay: 0.8 }}
+            transition={{
+              duration: 0.7,
+              delay: 0.8,
+            }}
             className="
               fixed left-4 top-4
               z-[100]
@@ -540,11 +472,11 @@ export default function Musica({ onContinuar }) {
                 flex h-10 w-10
                 items-center justify-center
                 rounded-full
-                border border-[#92A779]
-                bg-[#454F30]
-                text-[#FCFCF7]
+                border border-[#FCFCF7]/80
+                bg-[#92A779]
+                text-[#26351F]
                 transition-colors duration-300
-                hover:bg-[#626E45]
+                hover:bg-[#E5EAD9]
               "
             >
               {reproduciendo ? (
@@ -568,11 +500,11 @@ export default function Musica({ onContinuar }) {
                 flex h-10 w-10
                 items-center justify-center
                 rounded-full
-                border border-[#92A779]
-                bg-[#454F30]
-                text-[#FCFCF7]
+                border border-[#FCFCF7]/80
+                bg-[#92A779]
+                text-[#26351F]
                 transition-colors duration-300
-                hover:bg-[#626E45]
+                hover:bg-[#E5EAD9]
               "
             >
               {silenciado ? (

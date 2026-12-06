@@ -1,4 +1,3 @@
-
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -38,6 +37,18 @@ const CONFIG_EVENTO = {
 };
 
 // ==========================================
+// TIPOGRAFÍAS
+// ==========================================
+
+const FUENTE_SERIF = {
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+};
+
+const FUENTE_TEXTO = {
+  fontFamily: "'Montserrat', sans-serif",
+};
+
+// ==========================================
 // ANIMACIONES
 // ==========================================
 
@@ -57,71 +68,6 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO DECORATIVA
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#78895F"
-        strokeWidth="1.4"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            {/* HOJA IZQUIERDA */}
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#A8B68C"
-              }
-              stroke="#78895F"
-              strokeWidth="0.5"
-            />
-
-            {/* HOJA DERECHA */}
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#92A779"
-              }
-              stroke="#626E45"
-              strokeWidth="0.5"
-            />
-
-            {/* NERVADURAS */}
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#FCFCF7"
-              strokeWidth="0.7"
-              opacity="0.65"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
@@ -133,12 +79,7 @@ function Separador() {
     >
       <span className="h-px w-12 bg-[#92A779] sm:w-20" />
 
-      <span
-        className="
-          h-2 w-2 rotate-45
-          border border-[#78895F]
-        "
-      />
+      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
 
       <span className="h-px w-12 bg-[#92A779] sm:w-20" />
     </div>
@@ -179,7 +120,8 @@ function Evento({ evento, index }) {
           items-center justify-center
           rounded-full
           border border-[#92A779]
-          text-[#626E45]
+          bg-[#92A779]
+          text-[#26351F]
           sm:h-[76px] sm:w-[76px]
         "
       >
@@ -197,13 +139,10 @@ function Evento({ evento, index }) {
           text-[2.2rem]
           font-normal
           leading-tight
-          text-[#454F30]
+          text-[#26351F]
           sm:text-[2.6rem]
         "
-        style={{
-          fontFamily:
-            "'Cormorant Garamond', Georgia, serif",
-        }}
+        style={FUENTE_SERIF}
       >
         {evento.titulo}
       </h3>
@@ -215,7 +154,7 @@ function Evento({ evento, index }) {
           mt-3
           flex items-center justify-center
           gap-2
-          text-[#626E45]
+          text-[#26351F]
         "
       >
         <Clock3
@@ -225,10 +164,7 @@ function Evento({ evento, index }) {
 
         <p
           className="text-[1.6rem] leading-none"
-          style={{
-            fontFamily:
-              "'Cormorant Garamond', Georgia, serif",
-          }}
+          style={FUENTE_SERIF}
         >
           {evento.hora}
         </p>
@@ -239,7 +175,7 @@ function Evento({ evento, index }) {
       <span
         className="
           mt-5 h-px w-10
-          bg-[#92A779]/70
+          bg-[#92A779]
         "
       />
 
@@ -257,21 +193,19 @@ function Evento({ evento, index }) {
           min-w-[200px]
           items-center justify-center
           gap-3
-          border border-[#626E45]
-          bg-[#626E45]
+          border border-[#92A779]
+          bg-[#92A779]
           px-6 py-3.5
           text-[10px]
           font-medium
           uppercase
           tracking-[0.18em]
-          text-[#FCFCF7]
+          text-[#26351F]
           transition-colors duration-300
-          hover:border-[#454F30]
-          hover:bg-[#454F30]
+          hover:border-[#92A779]
+          hover:bg-[#E5EAD9]
         "
-        style={{
-          fontFamily: "'Montserrat', sans-serif",
-        }}
+        style={FUENTE_TEXTO}
       >
         <MapPin
           size={15}
@@ -318,7 +252,7 @@ export default function DireccionEvento() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#92A779]/50
+          border border-[#92A779]/70
           sm:inset-5
           md:inset-7
         "
@@ -330,35 +264,9 @@ export default function DireccionEvento() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#92A779]/20
+          border border-[#92A779]/30
           sm:inset-7
           md:inset-9
-        "
-      />
-
-      {/* RAMA SUPERIOR IZQUIERDA */}
-
-      <RamaOlivo
-        className="
-          absolute -left-12 -top-14
-          w-[175px]
-          rotate-90
-          opacity-75
-          sm:w-[220px]
-          md:w-[300px]
-        "
-      />
-
-      {/* RAMA INFERIOR DERECHA */}
-
-      <RamaOlivo
-        className="
-          absolute -bottom-14 -right-12
-          w-[175px]
-          -rotate-90
-          opacity-75
-          sm:w-[220px]
-          md:w-[300px]
         "
       />
 
@@ -388,13 +296,10 @@ export default function DireccionEvento() {
               text-[9px]
               uppercase
               tracking-[0.35em]
-              text-[#78895F]
+              text-[#26351F]
               sm:text-[10px]
             "
-            style={{
-              fontFamily:
-                "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             Nuestro gran día
           </p>
@@ -405,14 +310,11 @@ export default function DireccionEvento() {
               text-[2.6rem]
               font-normal
               leading-none
-              text-[#454F30]
+              text-[#26351F]
               sm:text-5xl
               md:text-6xl
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             ¿Cuándo y dónde?
           </h2>
@@ -444,12 +346,9 @@ export default function DireccionEvento() {
               text-[11px]
               uppercase
               tracking-[0.4em]
-              text-[#626E45]
+              text-[#26351F]
             "
-            style={{
-              fontFamily:
-                "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             {CONFIG_EVENTO.diaSemana}
           </p>
@@ -467,7 +366,7 @@ export default function DireccionEvento() {
             <span
               className="
                 h-px w-10
-                bg-[#92A779]/70
+                bg-[#92A779]
                 sm:w-16
               "
             />
@@ -477,13 +376,10 @@ export default function DireccionEvento() {
                 text-[5.5rem]
                 font-normal
                 leading-none
-                text-[#454F30]
+                text-[#26351F]
                 sm:text-[7rem]
               "
-              style={{
-                fontFamily:
-                  "'Cormorant Garamond', Georgia, serif",
-              }}
+              style={FUENTE_SERIF}
             >
               {CONFIG_EVENTO.dia}
             </span>
@@ -491,7 +387,7 @@ export default function DireccionEvento() {
             <span
               className="
                 h-px w-10
-                bg-[#92A779]/70
+                bg-[#92A779]
                 sm:w-16
               "
             />
@@ -505,13 +401,10 @@ export default function DireccionEvento() {
               text-[12px]
               uppercase
               tracking-[0.3em]
-              text-[#626E45]
+              text-[#26351F]
               sm:text-sm
             "
-            style={{
-              fontFamily:
-                "'Montserrat', sans-serif",
-            }}
+            style={FUENTE_TEXTO}
           >
             {CONFIG_EVENTO.mes}
             {" · "}
@@ -528,8 +421,8 @@ export default function DireccionEvento() {
             mx-auto mt-10
             grid w-full max-w-3xl
             grid-cols-1
-            divide-y divide-[#92A779]/40
-            border-y border-[#92A779]/40
+            divide-y divide-[#92A779]/50
+            border-y border-[#92A779]/50
             md:mt-14
             md:grid-cols-2
             md:divide-x md:divide-y-0
@@ -566,13 +459,10 @@ export default function DireccionEvento() {
               text-[1.5rem]
               italic
               leading-relaxed
-              text-[#626E45]
+              text-[#26351F]
               sm:text-[1.7rem]
             "
-            style={{
-              fontFamily:
-                "'Cormorant Garamond', Georgia, serif",
-            }}
+            style={FUENTE_SERIF}
           >
             ¡Nos encantará compartir
             <br />

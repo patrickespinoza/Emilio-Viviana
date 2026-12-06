@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -24,6 +23,18 @@ const CONFIG_ALBUM = {
 };
 
 // ==========================================
+// TIPOGRAFÍAS
+// ==========================================
+
+const FUENTE_SERIF = {
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+};
+
+const FUENTE_TEXTO = {
+  fontFamily: "'Montserrat', sans-serif",
+};
+
+// ==========================================
 // ANIMACIONES
 // ==========================================
 
@@ -43,73 +54,11 @@ const fadeUp = {
 };
 
 // ==========================================
-// RAMA DE OLIVO DECORATIVA
-// ==========================================
-
-function RamaOlivo({ className = "" }) {
-  return (
-    <svg
-      viewBox="0 0 200 260"
-      fill="none"
-      aria-hidden="true"
-      className={`pointer-events-none ${className}`}
-    >
-      <path
-        d="M15 250 Q100 175 165 20"
-        stroke="#C3CCA7"
-        strokeWidth="1.4"
-      />
-
-      {Array.from({ length: 7 }, (_, i) => {
-        const x = 29 + i * 20;
-        const y = 230 - i * 29;
-
-        return (
-          <g
-            key={i}
-            transform={`translate(${x} ${y})`}
-          >
-            <path
-              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#92A779"
-                  : "#C3CCA7"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
-              fill={
-                i % 2 === 0
-                  ? "#78895F"
-                  : "#A8B68C"
-              }
-              stroke="#D5DCC3"
-              strokeWidth="0.5"
-            />
-
-            <path
-              d="M0 0 L-42 -32 M0 0 L42 -33"
-              stroke="#FCFCF7"
-              strokeWidth="0.6"
-              opacity="0.6"
-            />
-          </g>
-        );
-      })}
-    </svg>
-  );
-}
-
-// ==========================================
 // SEPARADOR CLÁSICO
 // ==========================================
 
 function Separador({ claro = false }) {
-  const color = claro ? "#D5DCC3" : "#92A779";
+  const color = claro ? "#FCFCF7" : "#92A779";
 
   return (
     <div
@@ -190,6 +139,7 @@ export default function AlbumCompartido() {
       setCopiado(true);
       setErrorCopia(false);
     } catch (error) {
+      setCopiado(false);
       setErrorCopia(true);
     }
   };
@@ -221,9 +171,9 @@ export default function AlbumCompartido() {
         className="
           relative isolate
           w-full overflow-hidden
-          bg-[#454F30]
+          bg-[#92A779]
           px-5 py-20
-          text-[#FCFCF7]
+          text-[#26351F]
           sm:px-8 sm:py-24
           md:py-28
         "
@@ -234,7 +184,7 @@ export default function AlbumCompartido() {
           className="
             pointer-events-none
             absolute inset-3
-            border border-[#D5DCC3]/40
+            border border-[#FCFCF7]/65
             sm:inset-5
             md:inset-7
           "
@@ -246,33 +196,9 @@ export default function AlbumCompartido() {
           className="
             pointer-events-none
             absolute inset-[18px]
-            border border-[#D5DCC3]/15
+            border border-[#FCFCF7]/30
             sm:inset-7
             md:inset-9
-          "
-        />
-
-        {/* DECORACIONES BOTÁNICAS */}
-
-        <RamaOlivo
-          className="
-            absolute -left-12 -top-14
-            w-[175px]
-            rotate-90
-            opacity-65
-            sm:w-[220px]
-            md:w-[300px]
-          "
-        />
-
-        <RamaOlivo
-          className="
-            absolute -bottom-14 -right-12
-            w-[175px]
-            -rotate-90
-            opacity-65
-            sm:w-[220px]
-            md:w-[300px]
           "
         />
 
@@ -309,8 +235,8 @@ export default function AlbumCompartido() {
                 flex h-16 w-16
                 items-center justify-center
                 rounded-full
-                border border-[#D5DCC3]/70
-                text-[#FCFCF7]
+                border border-[#FCFCF7]
+                text-[#26351F]
                 sm:h-[76px] sm:w-[76px]
               "
             >
@@ -328,13 +254,10 @@ export default function AlbumCompartido() {
                 text-[9px]
                 uppercase
                 tracking-[0.3em]
-                text-[#D5DCC3]
+                text-[#26351F]
                 sm:text-[10px]
               "
-              style={{
-                fontFamily:
-                  "'Montserrat', sans-serif",
-              }}
+              style={FUENTE_TEXTO}
             >
               Comparte tus recuerdos
             </p>
@@ -347,14 +270,11 @@ export default function AlbumCompartido() {
                 text-[2.8rem]
                 font-normal
                 leading-none
-                text-[#FCFCF7]
+                text-[#26351F]
                 sm:text-5xl
                 md:text-6xl
               "
-              style={{
-                fontFamily:
-                  "'Cormorant Garamond', Georgia, serif",
-              }}
+              style={FUENTE_SERIF}
             >
               Álbum compartido
             </h2>
@@ -371,14 +291,11 @@ export default function AlbumCompartido() {
                 max-w-[340px]
                 text-[1.35rem]
                 italic leading-relaxed
-                text-[#FCFCF7]/90
+                text-[#26351F]
                 sm:max-w-xl
                 sm:text-[1.5rem]
               "
-              style={{
-                fontFamily:
-                  "'Cormorant Garamond', Georgia, serif",
-              }}
+              style={FUENTE_SERIF}
             >
               Cada fotografía será parte de los
               recuerdos que guardaremos de este día.
@@ -447,14 +364,11 @@ export default function AlbumCompartido() {
                 max-w-[320px]
                 text-[1.2rem]
                 leading-relaxed
-                text-[#FCFCF7]/90
+                text-[#26351F]
                 sm:max-w-md
                 sm:text-[1.4rem]
               "
-              style={{
-                fontFamily:
-                  "'Cormorant Garamond', Georgia, serif",
-              }}
+              style={FUENTE_SERIF}
             >
               Captura cada instante especial y
               comparte tus fotografías con nosotros.
@@ -479,15 +393,12 @@ export default function AlbumCompartido() {
                 font-medium
                 uppercase
                 tracking-[0.2em]
-                text-[#454F30]
+                text-[#26351F]
                 transition-colors
                 duration-300
-                hover:bg-[#D5DCC3]
+                hover:bg-[#E5EAD9]
               "
-              style={{
-                fontFamily:
-                  "'Montserrat', sans-serif",
-              }}
+              style={FUENTE_TEXTO}
             >
               <Camera
                 size={17}
@@ -512,16 +423,17 @@ export default function AlbumCompartido() {
               className="
                 mt-6
                 text-xl italic
-                text-[#D5DCC3]
+                text-[#26351F]
                 sm:text-2xl
               "
-              style={{
-                fontFamily:
-                  "'Cormorant Garamond', Georgia, serif",
-              }}
+              style={FUENTE_SERIF}
             >
               Un día para recordar
             </p>
+
+            <div className="mt-6">
+              <Separador claro />
+            </div>
           </motion.div>
         </div>
       </section>
@@ -556,7 +468,7 @@ export default function AlbumCompartido() {
                 overflow-hidden
                 border border-[#92A779]
                 bg-[#FCFCF7]
-                text-[#454F30]
+                text-[#26351F]
               "
               initial={{
                 opacity: 0,
@@ -605,10 +517,9 @@ export default function AlbumCompartido() {
                   rounded-full
                   border border-[#92A779]
                   bg-[#FCFCF7]
-                  text-[#454F30]
+                  text-[#26351F]
                   transition-colors
-                  hover:bg-[#454F30]
-                  hover:text-[#FCFCF7]
+                  hover:bg-[#92A779]
                 "
               >
                 <X
@@ -638,7 +549,8 @@ export default function AlbumCompartido() {
                     items-center justify-center
                     rounded-full
                     border border-[#92A779]
-                    text-[#626E45]
+                    bg-[#92A779]
+                    text-[#26351F]
                   "
                 >
                   <Camera
@@ -655,12 +567,9 @@ export default function AlbumCompartido() {
                     text-[9px]
                     uppercase
                     tracking-[0.25em]
-                    text-[#78895F]
+                    text-[#26351F]
                   "
-                  style={{
-                    fontFamily:
-                      "'Montserrat', sans-serif",
-                  }}
+                  style={FUENTE_TEXTO}
                 >
                   Comparte tus recuerdos
                 </p>
@@ -672,12 +581,9 @@ export default function AlbumCompartido() {
                     text-[2.5rem]
                     font-normal
                     leading-none
-                    text-[#454F30]
+                    text-[#26351F]
                   "
-                  style={{
-                    fontFamily:
-                      "'Cormorant Garamond', Georgia, serif",
-                  }}
+                  style={FUENTE_SERIF}
                 >
                   Álbum compartido
                 </h2>
@@ -696,8 +602,9 @@ export default function AlbumCompartido() {
                       text-[9px]
                       uppercase
                       tracking-[0.25em]
-                      text-[#78895F]
+                      text-[#26351F]
                     "
+                    style={FUENTE_TEXTO}
                   >
                     01 · Descarga la aplicación
                   </p>
@@ -706,12 +613,9 @@ export default function AlbumCompartido() {
                     className="
                       mt-2
                       text-3xl
-                      text-[#454F30]
+                      text-[#26351F]
                     "
-                    style={{
-                      fontFamily:
-                        "'Cormorant Garamond', Georgia, serif",
-                    }}
+                    style={FUENTE_SERIF}
                   >
                     {CONFIG_ALBUM.aplicacion}
                   </p>
@@ -725,16 +629,18 @@ export default function AlbumCompartido() {
                       inline-flex
                       items-center justify-center
                       gap-2
-                      border border-[#626E45]
-                      bg-[#626E45]
+                      border border-[#92A779]
+                      bg-[#92A779]
                       px-6 py-3
                       text-[9px]
+                      font-medium
                       uppercase
                       tracking-[0.2em]
-                      text-[#FCFCF7]
+                      text-[#26351F]
                       transition-colors
-                      hover:bg-[#454F30]
+                      hover:bg-[#E5EAD9]
                     "
+                    style={FUENTE_TEXTO}
                   >
                     <Download
                       size={15}
@@ -761,8 +667,9 @@ export default function AlbumCompartido() {
                       text-[9px]
                       uppercase
                       tracking-[0.25em]
-                      text-[#78895F]
+                      text-[#26351F]
                     "
+                    style={FUENTE_TEXTO}
                   >
                     02 · Código del álbum
                   </p>
@@ -776,7 +683,7 @@ export default function AlbumCompartido() {
                       justify-between
                       gap-2
                       border border-[#92A779]
-                      bg-[#D5DCC3]/30
+                      bg-[#92A779]/15
                       px-4 py-3
                     "
                   >
@@ -788,7 +695,7 @@ export default function AlbumCompartido() {
                         font-mono
                         text-lg
                         tracking-[0.12em]
-                        text-[#454F30]
+                        text-[#26351F]
                         sm:text-xl
                       "
                     >
@@ -806,10 +713,9 @@ export default function AlbumCompartido() {
                         items-center justify-center
                         border border-[#92A779]
                         bg-[#FCFCF7]
-                        text-[#626E45]
+                        text-[#26351F]
                         transition-colors
-                        hover:bg-[#626E45]
-                        hover:text-[#FCFCF7]
+                        hover:bg-[#92A779]
                       "
                     >
                       {copiado ? (
@@ -825,8 +731,9 @@ export default function AlbumCompartido() {
                     className="
                       mt-2 min-h-[16px]
                       text-[10px]
-                      text-[#626E45]
+                      text-[#26351F]
                     "
+                    style={FUENTE_TEXTO}
                   >
                     {copiado
                       ? "¡Código copiado!"
@@ -852,8 +759,9 @@ export default function AlbumCompartido() {
                       text-[9px]
                       uppercase
                       tracking-[0.25em]
-                      text-[#78895F]
+                      text-[#26351F]
                     "
+                    style={FUENTE_TEXTO}
                   >
                     03 · Escanea el código QR
                   </p>
@@ -886,12 +794,9 @@ export default function AlbumCompartido() {
                     max-w-xs
                     text-lg italic
                     leading-relaxed
-                    text-[#626E45]
+                    text-[#26351F]
                   "
-                  style={{
-                    fontFamily:
-                      "'Cormorant Garamond', Georgia, serif",
-                  }}
+                  style={FUENTE_SERIF}
                 >
                   Gracias por ayudarnos a guardar
                   los mejores recuerdos de nuestro
