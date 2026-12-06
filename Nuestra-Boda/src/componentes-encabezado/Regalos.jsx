@@ -1,9 +1,9 @@
-// Regalos.jsx
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Gift,
+  Mail,
   Copy,
   Check,
   X,
@@ -12,10 +12,32 @@ import {
   ArrowUpRight,
 } from "lucide-react";
 
+// ==========================================
+// DATOS BANCARIOS
+// ==========================================
+
+const DATOS_BANCARIOS = {
+  banco: "Banorte",
+  titular: "Emilio De León",
+  cuenta: "4189143335632942",
+};
+
+const FUENTE_SERIF = {
+  fontFamily: "'Cormorant Garamond', Georgia, serif",
+};
+
+const FUENTE_TEXTO = {
+  fontFamily: "'Montserrat', sans-serif",
+};
+
+// ==========================================
+// ANIMACIONES
+// ==========================================
+
 const fadeUp = {
   hidden: {
     opacity: 0,
-    y: 35,
+    y: 25,
   },
   show: {
     opacity: 1,
@@ -27,218 +49,642 @@ const fadeUp = {
   },
 };
 
-const DATOS_BANCARIOS = {
-  banco: "Santander",
-  titular: "Juan Pérez",
-  cuenta: "1234567890123456",
-  clabe: "123456789012345678",
-};
+// ==========================================
+// RAMA DE OLIVO
+// ==========================================
+
+function RamaOlivo({ className = "" }) {
+  return (
+    <svg
+      viewBox="0 0 200 260"
+      fill="none"
+      aria-hidden="true"
+      className={`pointer-events-none ${className}`}
+    >
+      <path
+        d="M15 250 Q100 175 165 20"
+        stroke="#78895F"
+        strokeWidth="1.4"
+      />
+
+      {Array.from({ length: 7 }, (_, i) => {
+        const x = 29 + i * 20;
+        const y = 230 - i * 29;
+
+        return (
+          <g
+            key={i}
+            transform={`translate(${x} ${y})`}
+          >
+            <path
+              d="M0 0 Q-48 -5 -48 -38 Q-8 -35 0 0"
+              fill={
+                i % 2 === 0
+                  ? "#92A779"
+                  : "#A8B68C"
+              }
+              stroke="#78895F"
+              strokeWidth="0.5"
+            />
+
+            <path
+              d="M0 0 Q38 -4 48 -40 Q8 -32 0 0"
+              fill={
+                i % 2 === 0
+                  ? "#78895F"
+                  : "#92A779"
+              }
+              stroke="#626E45"
+              strokeWidth="0.5"
+            />
+
+            <path
+              d="M0 0 L-42 -32 M0 0 L42 -33"
+              stroke="#FCFCF7"
+              strokeWidth="0.7"
+              opacity="0.65"
+            />
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+// ==========================================
+// SEPARADOR CLÁSICO
+// ==========================================
+
+function Separador() {
+  return (
+    <div
+      className="flex items-center justify-center gap-4"
+      aria-hidden="true"
+    >
+      <span className="h-px w-12 bg-[#92A779] sm:w-16" />
+
+      <span className="h-2 w-2 rotate-45 border border-[#78895F]" />
+
+      <span className="h-px w-12 bg-[#92A779] sm:w-16" />
+    </div>
+  );
+}
+
+// ==========================================
+// COMPONENTE PRINCIPAL
+// ==========================================
 
 export default function Regalos() {
-  const [mostrarModal, setMostrarModal] = useState(false);
-  const [copiado, setCopiado] = useState("");
+  const [mostrarModal, setMostrarModal] =
+    useState(false);
 
-  const copiarTexto = async (texto, tipo) => {
+  const [copiado, setCopiado] =
+    useState(false);
+
+  const [errorCopia, setErrorCopia] =
+    useState(false);
+
+  // ==========================================
+  // FORMATEAR NÚMERO
+  // ==========================================
+
+  const cuentaFormateada =
+    DATOS_BANCARIOS.cuenta
+      .replace(/\D/g, "")
+      .replace(/(.{4})/g, "$1 ")
+      .trim();
+
+  // ==========================================
+  // COPIAR DATOS BANCARIOS
+  // ==========================================
+
+  const copiarCuenta = async () => {
     try {
-      await navigator.clipboard.writeText(texto);
-      setCopiado(tipo);
+      await navigator.clipboard.writeText(
+        DATOS_BANCARIOS.cuenta
+      );
 
-      window.setTimeout(() => {
-        setCopiado("");
-      }, 2000);
+      setCopiado(true);
+      setErrorCopia(false);
     } catch (error) {
-      console.error("No fue posible copiar:", error);
+      setCopiado(false);
+      setErrorCopia(true);
     }
+  };
+
+  useEffect(() => {
+    if (!copiado) return;
+
+    const timer = setTimeout(() => {
+      setCopiado(false);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, [copiado]);
+
+  // ==========================================
+  // BLOQUEAR SCROLL DEL FONDO
+  // ==========================================
+
+  useEffect(() => {
+    if (!mostrarModal) return;
+
+    const overflowAnterior =
+      document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    const cerrarConEscape = (event) => {
+      if (event.key === "Escape") {
+        setMostrarModal(false);
+      }
+    };
+
+    window.addEventListener(
+      "keydown",
+      cerrarConEscape
+    );
+
+    return () => {
+      document.body.style.overflow =
+        overflowAnterior;
+
+      window.removeEventListener(
+        "keydown",
+        cerrarConEscape
+      );
+    };
+  }, [mostrarModal]);
+
+  const abrirModal = () => {
+    setCopiado(false);
+    setErrorCopia(false);
+    setMostrarModal(true);
   };
 
   return (
     <>
-      <motion.section
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="relative isolate overflow-hidden bg-[#F8F5F0] px-5 py-24 sm:px-8 md:py-32"
-      >
-        {/* FONDO */}
-        <div className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_50%,#E9DED1_100%)]" />
+      {/* ======================================
+          SECCIÓN MESA DE REGALOS
+      ====================================== */}
 
-        {/* TEXTURA DE PAPEL */}
+      <section
+        id="regalos"
+        className="
+          relative isolate
+          w-full overflow-hidden
+          bg-[#FCFCF7]
+          px-6 py-20
+          text-[#454F30]
+          sm:px-8 sm:py-24
+          md:py-28
+        "
+      >
+        {/* MARCOS DECORATIVOS */}
+
         <div
-          className="pointer-events-none absolute inset-0 -z-10 opacity-[0.045] mix-blend-multiply"
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
-          }}
+          className="
+            pointer-events-none
+            absolute inset-3
+            border border-[#92A779]/50
+            sm:inset-5
+            md:inset-7
+          "
         />
 
-        {/* LUCES SUAVES */}
-        <div className="pointer-events-none absolute -left-40 -top-40 -z-10 h-[460px] w-[460px] rounded-full bg-white/70 blur-3xl" />
+        <div
+          className="
+            pointer-events-none
+            absolute inset-[18px]
+            border border-[#92A779]/20
+            sm:inset-7
+            md:inset-9
+          "
+        />
 
-        <div className="pointer-events-none absolute -bottom-44 -right-32 -z-10 h-[430px] w-[430px] rounded-full bg-[#B89B5E]/10 blur-3xl" />
+        {/* DECORACIONES BOTÁNICAS */}
 
-        {/* ADORNO BOTÁNICO */}
-        <svg
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-12 -left-16 h-72 w-60 text-[#9E8E7B]/15 sm:h-96 sm:w-80"
-          viewBox="0 0 250 320"
-          fill="none"
+        <RamaOlivo
+          className="
+            absolute -left-12 -top-14
+            w-[175px]
+            rotate-90
+            opacity-75
+            sm:w-[220px]
+            md:w-[300px]
+          "
+        />
+
+        <RamaOlivo
+          className="
+            absolute -bottom-14 -right-12
+            w-[175px]
+            -rotate-90
+            opacity-75
+            sm:w-[220px]
+            md:w-[300px]
+          "
+        />
+
+        {/* CONTENIDO PRINCIPAL */}
+
+        <div
+          className="
+            relative z-10
+            mx-auto w-full max-w-5xl
+          "
         >
-          <path
-            d="M28 310C73 242 96 177 113 97C121 59 137 30 164 8"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
+          {/* ==================================
+              ENCABEZADO
+          ================================== */}
 
-          <path
-            d="M96 176C67 159 43 167 25 194M107 133C81 112 58 116 39 140M117 92C98 70 81 65 60 74M86 216C114 208 135 219 149 244M108 146C135 144 153 157 165 180M128 67C149 69 164 81 174 101"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-        </svg>
-
-        <div className="relative z-10 mx-auto w-full max-w-6xl">
-          {/* ENCABEZADO */}
           <motion.div
-            className="mx-auto flex max-w-2xl flex-col items-center text-center"
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9 }}
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            className="
+              mx-auto flex max-w-2xl
+              flex-col items-center
+              text-center
+            "
           >
-            <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-white/35">
+            <div
+              className="
+                flex h-16 w-16
+                items-center justify-center
+                rounded-full
+                border border-[#92A779]
+                text-[#626E45]
+                sm:h-[76px] sm:w-[76px]
+              "
+            >
               <Gift
-                size={22}
-                strokeWidth={1.3}
-                className="text-[#B89B5E]"
+                size={30}
+                strokeWidth={1.15}
               />
             </div>
 
-            <p className="mt-6 text-[9px] uppercase tracking-[0.5em] text-[#9E8E7B] sm:text-[10px]">
+            <p
+              className="
+                mt-6
+                text-[9px]
+                uppercase
+                tracking-[0.25em]
+                text-[#78895F]
+                sm:text-[10px]
+                sm:tracking-[0.35em]
+              "
+              style={FUENTE_TEXTO}
+            >
               Un detalle para nuestro futuro
             </p>
 
-            <h2 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl md:text-6xl">
+            <h2
+              className="
+                mt-4
+                text-[3rem]
+                font-normal leading-none
+                text-[#454F30]
+                sm:text-6xl
+                md:text-7xl
+              "
+              style={FUENTE_SERIF}
+            >
               Mesa de regalos
             </h2>
 
-            <div className="mt-6 flex items-center gap-4">
-              <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
-
-              <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-
-              <span className="h-px w-12 bg-[#C7A46A]/60 sm:w-20" />
+            <div className="mt-6">
+              <Separador />
             </div>
 
-            <p className="mt-6 max-w-xl font-serif text-lg italic leading-relaxed text-[#6D5E52] sm:text-xl">
-              Tu presencia es nuestro mejor regalo, pero si deseas tener un
-              detalle con nosotros, te compartimos esta opción.
+            <p
+              className="
+                mt-6
+                max-w-[350px]
+                text-[1.3rem]
+                italic leading-relaxed
+                text-[#626E45]
+                sm:max-w-xl
+                sm:text-[1.5rem]
+              "
+              style={FUENTE_SERIF}
+            >
+              Tu presencia es nuestro mejor
+              regalo, pero si deseas tener un
+              detalle con nosotros, te
+              compartimos estas opciones.
             </p>
           </motion.div>
 
-          {/* TARJETA PRINCIPAL */}
-          <motion.div
-            className="relative mx-auto mt-14 grid w-full max-w-5xl grid-cols-1 overflow-hidden border border-[#C7A46A]/30 bg-white/30 shadow-[0_28px_80px_rgba(67,58,52,0.1)] backdrop-blur-sm md:grid-cols-[0.9fr_1.1fr]"
-            initial={{ opacity: 0, y: 35, scale: 0.98 }}
-            whileInView={{ opacity: 1, y: 0, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          {/* ==================================
+              OPCIONES DE REGALOS
+          ================================== */}
+
+          <div
+            className="
+              mx-auto mt-12
+              grid w-full max-w-4xl
+              grid-cols-1
+              divide-y divide-[#92A779]/40
+              sm:mt-16
+              md:grid-cols-2
+              md:divide-x md:divide-y-0
+            "
           >
-            {/* MARCO INTERIOR */}
-            <div className="pointer-events-none absolute inset-3 z-20 border border-[#B89B5E]/15" />
+            {/* ==================================
+                OPCIÓN 1: REGALOS Y SOBRES
+            ================================== */}
 
-            {/* COLUMNA DECORATIVA */}
-            <div className="relative flex min-h-[390px] items-center justify-center overflow-hidden border-b border-[#C7A46A]/25 bg-[#EDE3D7] px-8 py-14 text-center md:min-h-[580px] md:border-b-0 md:border-r">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.75),_transparent_42%),linear-gradient(145deg,#EFE6DB_0%,#D9C9B8_100%)]" />
+            <motion.article
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
+              className="
+                flex flex-col
+                items-center justify-center
+                px-4 pb-10 pt-2
+                text-center
+                sm:px-8
+                md:py-8
+              "
+            >
+              {/* ICONOS */}
 
-              <div className="relative z-10 flex max-w-sm flex-col items-center">
-                <div className="flex h-24 w-24 items-center justify-center rounded-full border border-[#B89B5E]/35 bg-[#F8F5F0]/60 shadow-[0_18px_50px_rgba(67,58,52,0.1)] backdrop-blur-sm">
-                  <Gift
-                    size={38}
-                    strokeWidth={1.1}
-                    className="text-[#9E8E7B]"
-                  />
-                </div>
+              <div
+                className="
+                  flex items-center
+                  justify-center gap-4
+                  text-[#626E45]
+                "
+              >
+                <Gift
+                  size={42}
+                  strokeWidth={1.05}
+                />
 
-                <p className="mt-8 text-[9px] uppercase tracking-[0.42em] text-[#8F7D68]">
-                  Gracias por acompañarnos
-                </p>
+                <span
+                  className="
+                    h-10 w-px
+                    bg-[#92A779]/50
+                  "
+                />
 
-                <p className="mt-5 font-serif text-3xl italic leading-snug text-[#433A34] sm:text-4xl">
-                  El mejor obsequio será compartir este día contigo.
-                </p>
-              </div>
-            </div>
-
-            {/* INFORMACIÓN */}
-            <div className="relative flex min-h-[390px] flex-col items-center justify-center px-8 py-16 text-center sm:px-12 md:min-h-[580px]">
-              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
-                <Heart
-                  size={21}
-                  strokeWidth={1.3}
-                  className="text-[#B89B5E]"
+                <Mail
+                  size={42}
+                  strokeWidth={1.05}
                 />
               </div>
 
-              <p className="mt-7 text-[9px] uppercase tracking-[0.4em] text-[#9E8E7B]">
-                Con cariño
-              </p>
+              {/* TÍTULO */}
 
-              <h3 className="mt-4 font-serif text-4xl font-normal text-[#433A34] sm:text-5xl">
-                Lluvia de sobres
+              <h3
+                className="
+                  mt-6
+                  text-[2.3rem]
+                  font-normal leading-tight
+                  text-[#454F30]
+                  sm:text-[2.7rem]
+                "
+                style={FUENTE_SERIF}
+              >
+                Regalos y sobres
               </h3>
 
-              <div className="mt-7 flex items-center gap-3">
-                <span className="h-px w-10 bg-[#C7A46A]/55" />
-                <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-                <span className="h-px w-10 bg-[#C7A46A]/55" />
-              </div>
+              <span
+                className="
+                  mt-4 h-px w-12
+                  bg-[#92A779]
+                "
+              />
 
-              <p className="mt-7 max-w-md text-sm leading-7 text-[#6D5E52] sm:text-base">
-                Si deseas apoyarnos en esta nueva etapa, puedes hacerlo mediante
-                una aportación a nuestra cuenta bancaria.
+              {/* DESCRIPCIÓN */}
+
+              <p
+                className="
+                  mt-5 max-w-[320px]
+                  text-sm font-normal
+                  leading-7
+                  text-[#626E45]
+                "
+                style={FUENTE_TEXTO}
+              >
+                Durante nuestra celebración
+                tendremos una mesa para recibir
+                sus regalos, así como sobres
+                para quienes deseen obsequiarnos
+                efectivo.
               </p>
+
+              <p
+                className="
+                  mt-5 text-xl italic
+                  text-[#78895F]
+                "
+                style={FUENTE_SERIF}
+              >
+                Recibiremos cada detalle con cariño.
+              </p>
+            </motion.article>
+
+            {/* ==================================
+                OPCIÓN 2: TRANSFERENCIA BANCARIA
+            ================================== */}
+
+            <motion.article
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={{
+                once: true,
+                amount: 0.2,
+              }}
+              className="
+                flex flex-col
+                items-center justify-center
+                px-4 pb-2 pt-10
+                text-center
+                sm:px-8
+                md:py-8
+              "
+            >
+              {/* ICONO */}
+
+              <Landmark
+                size={47}
+                strokeWidth={1.05}
+                className="text-[#626E45]"
+              />
+
+              {/* TÍTULO */}
+
+              <h3
+                className="
+                  mt-6
+                  text-[2.3rem]
+                  font-normal leading-tight
+                  text-[#454F30]
+                  sm:text-[2.7rem]
+                "
+                style={FUENTE_SERIF}
+              >
+                Transferencia bancaria
+              </h3>
+
+              <span
+                className="
+                  mt-4 h-px w-12
+                  bg-[#92A779]
+                "
+              />
+
+              {/* DESCRIPCIÓN */}
+
+              <p
+                className="
+                  mt-5 max-w-[320px]
+                  text-sm font-normal
+                  leading-7
+                  text-[#626E45]
+                "
+                style={FUENTE_TEXTO}
+              >
+                Si prefieres realizar una
+                transferencia, ponemos a tu
+                disposición nuestros datos
+                bancarios.
+              </p>
+
+              {/* BOTÓN */}
 
               <button
                 type="button"
-                onClick={() => setMostrarModal(true)}
-                className="group mt-10 inline-flex items-center justify-center gap-3 border border-[#8F7D68] bg-[#8F7D68] px-8 py-3.5 text-[9px] uppercase tracking-[0.28em] text-white shadow-[0_12px_30px_rgba(109,94,82,0.16)] transition duration-300 hover:-translate-y-1 hover:bg-[#756453]"
+                onClick={abrirModal}
+                aria-haspopup="dialog"
+                className="
+                  group mt-7
+                  inline-flex
+                  items-center justify-center
+                  gap-3
+                  border border-[#454F30]
+                  bg-[#454F30]
+                  px-6 py-4
+                  text-[10px]
+                  font-medium uppercase
+                  tracking-[0.15em]
+                  text-[#FCFCF7]
+                  transition-colors
+                  duration-300
+                  hover:bg-[#626E45]
+                "
+                style={FUENTE_TEXTO}
               >
                 Ver datos bancarios
 
                 <ArrowUpRight
-                  size={15}
-                  strokeWidth={1.5}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  size={17}
+                  strokeWidth={1.4}
+                  className="
+                    transition-transform
+                    duration-300
+                    group-hover:-translate-y-0.5
+                    group-hover:translate-x-0.5
+                  "
                 />
               </button>
+            </motion.article>
+          </div>
+
+          {/* ==================================
+              MENSAJE FINAL
+          ================================== */}
+
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="show"
+            viewport={{ once: true }}
+            className="
+              mx-auto mt-14
+              flex max-w-xl
+              flex-col items-center
+              text-center
+              sm:mt-16
+            "
+          >
+            <Heart
+              size={22}
+              strokeWidth={1.15}
+              className="text-[#78895F]"
+            />
+
+            <p
+              className="
+                mt-5
+                max-w-[340px]
+                text-[1.4rem]
+                italic leading-relaxed
+                text-[#454F30]
+                sm:max-w-lg
+                sm:text-[1.7rem]
+              "
+              style={FUENTE_SERIF}
+            >
+              Gracias por ser parte de esta
+              nueva etapa de nuestras vidas.
+            </p>
+
+            <div className="mt-6">
+              <Separador />
             </div>
           </motion.div>
         </div>
-      </motion.section>
+      </section>
 
-      {/* MODAL DATOS BANCARIOS */}
+      {/* ======================================
+          MODAL DE DATOS BANCARIOS
+      ====================================== */}
+
       <AnimatePresence>
         {mostrarModal && (
           <motion.div
-            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#433A34]/55 px-4 py-8 backdrop-blur-md"
+            className="
+              fixed inset-0 z-[100]
+              flex items-center justify-center
+              overflow-y-auto
+              bg-black/65
+              px-4 py-6
+            "
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35 }}
-            onClick={() => setMostrarModal(false)}
+            transition={{ duration: 0.3 }}
+            onClick={() =>
+              setMostrarModal(false)
+            }
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-labelledby="datos-bancarios-title"
-              className="relative my-auto w-full max-w-lg overflow-hidden border border-[#C7A46A]/40 bg-[#F9F6F0] shadow-[0_35px_100px_rgba(0,0,0,0.3)]"
+              className="
+                relative my-auto
+                w-full max-w-[460px]
+                overflow-hidden
+                border border-[#92A779]
+                bg-[#FCFCF7]
+                text-[#454F30]
+              "
               initial={{
                 opacity: 0,
-                y: 35,
+                y: 25,
                 scale: 0.96,
               }}
               animate={{
@@ -252,177 +698,328 @@ export default function Regalos() {
                 scale: 0.96,
               }}
               transition={{
-                duration: 0.5,
+                duration: 0.4,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              onClick={(event) => event.stopPropagation()}
+              onClick={(event) =>
+                event.stopPropagation()
+              }
             >
-              {/* FONDO DEL MODAL */}
-              <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(145deg,#FBF9F5_0%,#F3ECE3_100%)]" />
+              {/* MARCO INTERIOR */}
 
-              {/* TEXTURA */}
               <div
-                className="pointer-events-none absolute inset-0 opacity-[0.04] mix-blend-multiply"
-                style={{
-                  backgroundImage:
-                    "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.35'/%3E%3C/svg%3E\")",
-                }}
+                className="
+                  pointer-events-none
+                  absolute inset-3 z-10
+                  border border-[#92A779]/45
+                "
               />
 
-              {/* MARCO */}
-              <div className="pointer-events-none absolute inset-3 z-10 border border-[#B89B5E]/18" />
+              {/* BOTÓN CERRAR */}
 
-              {/* CERRAR */}
               <button
                 type="button"
-                onClick={() => setMostrarModal(false)}
+                autoFocus
+                onClick={() =>
+                  setMostrarModal(false)
+                }
                 aria-label="Cerrar datos bancarios"
-                className="absolute right-5 top-5 z-30 flex h-9 w-9 items-center justify-center rounded-full border border-[#C7A46A]/30 bg-[#F8F5F0]/80 text-[#8F7D68] backdrop-blur-sm transition hover:border-[#8F7D68] hover:bg-[#8F7D68] hover:text-white"
+                className="
+                  absolute right-5 top-5 z-30
+                  flex h-9 w-9
+                  items-center justify-center
+                  rounded-full
+                  border border-[#92A779]
+                  bg-[#FCFCF7]
+                  text-[#454F30]
+                  transition-colors
+                  hover:bg-[#454F30]
+                  hover:text-[#FCFCF7]
+                "
               >
-                <X size={17} strokeWidth={1.5} />
+                <X
+                  size={18}
+                  strokeWidth={1.5}
+                />
               </button>
 
-              <div className="relative z-20 px-7 py-10 text-center sm:px-10">
-                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-[#C7A46A]/40 bg-[#F8F5F0]">
+              {/* CONTENIDO DEL MODAL */}
+
+              <div
+                className="
+                  relative z-20
+                  max-h-[85vh]
+                  overflow-y-auto
+                  overscroll-contain
+                  px-6 py-10
+                  text-center
+                  sm:px-9
+                "
+              >
+                {/* ENCABEZADO */}
+
+                <div
+                  className="
+                    mx-auto flex h-14 w-14
+                    items-center justify-center
+                    rounded-full
+                    border border-[#92A779]
+                    text-[#626E45]
+                  "
+                >
                   <Landmark
-                    size={21}
-                    strokeWidth={1.3}
-                    className="text-[#B89B5E]"
+                    size={25}
+                    strokeWidth={1.2}
                   />
                 </div>
 
-                <p className="mt-6 text-[9px] uppercase tracking-[0.45em] text-[#9E8E7B]">
-                  Lluvia de sobres
+                <p
+                  className="
+                    mt-5
+                    text-[9px]
+                    uppercase
+                    tracking-[0.25em]
+                    text-[#78895F]
+                  "
+                  style={FUENTE_TEXTO}
+                >
+                  Un detalle para nosotros
                 </p>
 
                 <h2
                   id="datos-bancarios-title"
-                  className="mt-4 font-serif text-4xl font-normal text-[#433A34]"
+                  className="
+                    mt-3
+                    text-[2.6rem]
+                    font-normal leading-none
+                    text-[#454F30]
+                  "
+                  style={FUENTE_SERIF}
                 >
                   Datos bancarios
                 </h2>
 
-                <div className="mt-6 flex items-center justify-center gap-4">
-                  <span className="h-px w-10 bg-[#C7A46A]/60" />
-                  <span className="h-2 w-2 rotate-45 border border-[#B89B5E]" />
-                  <span className="h-px w-10 bg-[#C7A46A]/60" />
+                <div className="mt-5">
+                  <Separador />
                 </div>
 
-                {/* TARJETA BANCARIA */}
-                <div className="relative mt-9 overflow-hidden border border-[#C7A46A]/35 bg-[#8F7D68] px-6 py-7 text-left text-white shadow-[0_20px_55px_rgba(67,58,52,0.22)]">
-                  <div className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full border border-white/10" />
-                  <div className="pointer-events-none absolute -bottom-20 -left-20 h-52 w-52 rounded-full border border-white/10" />
+                {/* ==================================
+                    TARJETA BANCARIA
+                ================================== */}
 
-                  <div className="relative z-10">
-                    <div className="flex items-start justify-between gap-5">
-                      <div>
-                        <p className="text-[9px] uppercase tracking-[0.35em] text-white/65">
-                          Banco
-                        </p>
+                <div
+                  className="
+                    relative mt-8
+                    overflow-hidden
+                    border border-[#626E45]
+                    bg-[#454F30]
+                    px-5 py-7
+                    text-left text-[#FCFCF7]
+                    sm:px-7
+                  "
+                >
+                  {/* MARCO DE LA TARJETA */}
 
-                        <p className="mt-2 font-serif text-2xl">
-                          {DATOS_BANCARIOS.banco}
-                        </p>
-                      </div>
+                  <div
+                    className="
+                      pointer-events-none
+                      absolute inset-2
+                      border border-[#D5DCC3]/25
+                    "
+                  />
 
-                      <Landmark
-                        size={23}
-                        strokeWidth={1.2}
-                        className="text-[#E7D7B1]"
-                      />
-                    </div>
+                  {/* BANCO */}
 
-                    <div className="mt-8">
-                      <p className="text-[9px] uppercase tracking-[0.32em] text-white/60">
-                        Titular
+                  <div
+                    className="
+                      relative
+                      flex items-start
+                      justify-between gap-4
+                    "
+                  >
+                    <div>
+                      <p
+                        className="
+                          text-[9px]
+                          uppercase
+                          tracking-[0.25em]
+                          text-[#D5DCC3]
+                        "
+                        style={FUENTE_TEXTO}
+                      >
+                        Banco
                       </p>
 
-                      <p className="mt-2 text-sm uppercase tracking-[0.18em]">
-                        {DATOS_BANCARIOS.titular}
+                      <p
+                        className="
+                          mt-2
+                          text-3xl
+                          font-medium
+                        "
+                        style={FUENTE_SERIF}
+                      >
+                        {DATOS_BANCARIOS.banco}
                       </p>
                     </div>
 
-                    <div className="mt-7 border-t border-white/15 pt-6">
-                      <p className="text-[9px] uppercase tracking-[0.32em] text-white/60">
-                        Número de cuenta
-                      </p>
-
-                      <div className="mt-3 flex items-center justify-between gap-4">
-                        <p className="break-all font-mono text-base tracking-[0.15em] sm:text-lg">
-                          {DATOS_BANCARIOS.cuenta}
-                        </p>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            copiarTexto(DATOS_BANCARIOS.cuenta, "cuenta")
-                          }
-                          aria-label="Copiar número de cuenta"
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white/20"
-                        >
-                          {copiado === "cuenta" ? (
-                            <Check size={17} strokeWidth={1.7} />
-                          ) : (
-                            <Copy size={17} strokeWidth={1.5} />
-                          )}
-                        </button>
-                      </div>
-                    </div>
-
-                    <div className="mt-6">
-                      <p className="text-[9px] uppercase tracking-[0.32em] text-white/60">
-                        CLABE
-                      </p>
-
-                      <div className="mt-3 flex items-center justify-between gap-4">
-                        <p className="break-all font-mono text-sm tracking-[0.12em] sm:text-base">
-                          {DATOS_BANCARIOS.clabe}
-                        </p>
-
-                        <button
-                          type="button"
-                          onClick={() =>
-                            copiarTexto(DATOS_BANCARIOS.clabe, "clabe")
-                          }
-                          aria-label="Copiar CLABE"
-                          className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/25 bg-white/10 transition hover:bg-white/20"
-                        >
-                          {copiado === "clabe" ? (
-                            <Check size={17} strokeWidth={1.7} />
-                          ) : (
-                            <Copy size={17} strokeWidth={1.5} />
-                          )}
-                        </button>
-                      </div>
-                    </div>
+                    <Landmark
+                      size={26}
+                      strokeWidth={1.2}
+                      className="text-[#D5DCC3]"
+                    />
                   </div>
+
+                  {/* TITULAR */}
+
+                  <div className="relative mt-7">
+                    <p
+                      className="
+                        text-[9px]
+                        uppercase
+                        tracking-[0.25em]
+                        text-[#D5DCC3]
+                      "
+                      style={FUENTE_TEXTO}
+                    >
+                      Titular
+                    </p>
+
+                    <p
+                      className="
+                        mt-2 text-sm
+                        uppercase
+                        tracking-[0.12em]
+                        sm:text-base
+                      "
+                      style={FUENTE_TEXTO}
+                    >
+                      {DATOS_BANCARIOS.titular}
+                    </p>
+                  </div>
+
+                  {/* NÚMERO PARA TRANSFERENCIAS */}
+
+                  <div
+                    className="
+                      relative mt-6
+                      border-t
+                      border-[#D5DCC3]/25
+                      pt-5
+                    "
+                  >
+                    <p
+                      className="
+                        text-[9px]
+                        uppercase
+                        tracking-[0.2em]
+                        text-[#D5DCC3]
+                      "
+                      style={FUENTE_TEXTO}
+                    >
+                      Número para transferencias
+                    </p>
+
+                    <p
+                      className="
+                        mt-3
+                        select-all
+                        break-words
+                        font-mono
+                        text-[clamp(0.85rem,3.7vw,1.15rem)]
+                        tracking-[0.04em]
+                        text-[#FCFCF7]
+                      "
+                    >
+                      {cuentaFormateada}
+                    </p>
+                  </div>
+
+                  {/* BOTÓN COPIAR */}
+
+                  <button
+                    type="button"
+                    onClick={copiarCuenta}
+                    className="
+                      relative mt-6
+                      flex w-full
+                      items-center justify-center
+                      gap-3
+                      border border-[#FCFCF7]
+                      bg-[#FCFCF7]
+                      px-4 py-3
+                      text-[10px]
+                      font-medium uppercase
+                      tracking-[0.15em]
+                      text-[#454F30]
+                      transition-colors
+                      duration-300
+                      hover:bg-[#D5DCC3]
+                    "
+                    style={FUENTE_TEXTO}
+                  >
+                    {copiado ? (
+                      <>
+                        <Check size={17} />
+                        Número copiado
+                      </>
+                    ) : (
+                      <>
+                        <Copy
+                          size={16}
+                          strokeWidth={1.5}
+                        />
+                        Copiar número
+                      </>
+                    )}
+                  </button>
                 </div>
 
-                <AnimatePresence mode="wait">
-                  {copiado && (
-                    <motion.div
-                      key={copiado}
-                      className="mx-auto mt-5 flex w-fit items-center gap-2 text-sm text-[#6D5E52]"
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -8 }}
-                    >
-                      <Check
-                        size={15}
-                        strokeWidth={1.6}
-                        className="text-[#B89B5E]"
-                      />
+                {/* MENSAJE DE COPIADO */}
 
-                      {copiado === "cuenta"
-                        ? "Número de cuenta copiado"
-                        : "CLABE copiada"}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-
-                <p className="mx-auto mt-7 max-w-sm font-serif text-base italic leading-7 text-[#6D5E52]">
-                  Gracias por ser parte de esta nueva etapa de nuestras vidas.
+                <p
+                  aria-live="polite"
+                  className="
+                    mt-4 min-h-[18px]
+                    text-xs
+                    text-[#626E45]
+                  "
+                  style={FUENTE_TEXTO}
+                >
+                  {copiado
+                    ? "¡Número copiado correctamente!"
+                    : errorCopia
+                    ? "Selecciona el número para copiarlo manualmente."
+                    : "Verifica los datos antes de transferir."}
                 </p>
+
+                {/* AGRADECIMIENTO */}
+
+                <Heart
+                  size={20}
+                  strokeWidth={1.2}
+                  className="
+                    mx-auto mt-5
+                    text-[#78895F]
+                  "
+                />
+
+                <p
+                  className="
+                    mx-auto mt-3
+                    max-w-xs
+                    text-xl italic
+                    leading-relaxed
+                    text-[#626E45]
+                  "
+                  style={FUENTE_SERIF}
+                >
+                  Gracias por acompañarnos y
+                  compartir nuestra felicidad.
+                </p>
+
+                <div className="mt-5">
+                  <Separador />
+                </div>
               </div>
             </motion.div>
           </motion.div>

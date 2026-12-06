@@ -12,7 +12,6 @@ import Vestimenta from "./componentes-encabezado/vestimenta";
 import AlbumCompartido from "./componentes-encabezado/album";
 import ImagenSeparacion from "./componentes-encabezado/imagenseparacion";
 import Musica from "./componentes-encabezado/musica";
-import Padres from "./componentes-encabezado/Padres";
 
 export default function PaginaPrincipal() {
   const [mostrarContenido, setMostrarContenido] =
@@ -27,8 +26,6 @@ export default function PaginaPrincipal() {
 
       {/* PORTADA ORIGINAL */}
       <Portada mostrarContenido={mostrarContenido} />
-
-      <Padres/>
 
       {/* RESTO DE LA INVITACIÓN */}
       <DireccionEvento />

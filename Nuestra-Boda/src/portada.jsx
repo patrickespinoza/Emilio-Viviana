@@ -9,13 +9,16 @@ export default function Portada({
 }) {
   const bajarContenido = () => {
     window.scrollTo({
-      top: window.innerHeight,
+      top:
+        document.getElementById("portada")?.offsetHeight ||
+        window.innerHeight,
       behavior: "smooth",
     });
   };
 
   return (
     <section
+      id="portada"
       className="
         relative
         min-h-screen
@@ -27,15 +30,15 @@ export default function Portada({
     >
       {/* IMAGEN PRINCIPAL */}
       <motion.img
-        src="/portada.png"
-        alt="María y Jonathan"
+        src="/portada.jpeg"
+        alt="Emilio y Viviana"
         className="
           absolute
           inset-0
           h-full
           w-full
           object-cover
-          object-[center_40%]
+          object-[center_27%]
         "
         initial={{
           opacity: 0,
@@ -144,18 +147,20 @@ export default function Portada({
           z-10
           flex
           min-h-screen
+          
           w-full
           flex-col
           items-center
-          justify-end
+          justify-between
           px-6
-          pb-10
-          pt-28
+          pb-5
+          pt-16
           text-center
           sm:px-8
-          sm:pb-14
-          md:justify-center
-          md:pb-10
+          sm:pt-20
+          md:justify-end
+          md:pb-5
+          md:pt-12
           lg:px-12
         "
         initial={{
@@ -175,6 +180,76 @@ export default function Portada({
           delay: 0.2,
         }}
       >
+        {/* ======================================
+            NOMBRES DE LOS NOVIOS
+
+            CELULAR: PARTE SUPERIOR
+            COMPUTADORA: PARTE INFERIOR
+        ====================================== */}
+
+        <motion.h1
+          className="
+            flex
+            w-full
+            flex-nowrap
+            items-baseline
+            justify-center
+            gap-2
+            whitespace-nowrap
+            font-serif
+            text-[clamp(2.65rem,8.5vw,3.8rem)]
+            font-normal
+            leading-none
+            tracking-[-0.095em]
+            text-white
+            drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]
+            sm:gap-3
+            md:mb-
+            md:gap-5
+            md:text-[4.5rem]
+            lg:text-[6rem]
+            xl:text-[7rem]
+          "
+          initial={{
+            opacity: 0,
+            y: 25,
+          }}
+          animate={
+            mostrarContenido
+              ? {
+                  opacity: 1,
+                  y: 0,
+                }
+              : {}
+          }
+          transition={{
+            duration: 1.1,
+            delay: 0.55,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <span>Emilio</span>
+
+          <span
+            className="
+              font-cursiveDancing
+              text-[0.65em]
+              font-normal
+              leading-none
+              text-[#E6C98D]
+              drop-shadow-md
+            "
+          >
+            &
+          </span>
+
+          <span>Viviana</span>
+        </motion.h1>
+
+        {/* ======================================
+            CONTENIDO INFERIOR
+        ====================================== */}
+
         <div
           className="
             flex
@@ -184,67 +259,9 @@ export default function Portada({
             items-center
           "
         >
-          {/* NOMBRES */}
-          <motion.h1
-            className="
-              mt-6
-              font-serif
-              text-[3.8rem]
-              font-normal
-              leading-[0.8]
-              tracking-[-0.055em]
-              text-white
-              drop-shadow-[0_4px_20px_rgba(0,0,0,0.55)]
-              sm:text-[5rem]
-              md:mt-8
-              md:text-[6rem]
-              lg:text-[7.4rem]
-            "
-            initial={{
-              opacity: 0,
-              y: 35,
-            }}
-            animate={
-              mostrarContenido
-                ? {
-                    opacity: 1,
-                    y: 0,
-                  }
-                : {}
-            }
-            transition={{
-              duration: 1.1,
-              delay: 0.55,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
-            María
-
-            <span
-              className="
-                my-2
-                block
-                font-cursiveDancing
-                text-[2.8rem]
-                font-normal
-                leading-none
-                text-[#E6C98D]
-                drop-shadow-md
-                sm:text-[3.8rem]
-                md:my-3
-                md:text-[4.4rem]
-              "
-            >
-              &
-            </span>
-
-            Jonathan
-          </motion.h1>
-
           {/* CUENTA REGRESIVA */}
           <motion.div
             className="
-              mt-7
               w-full
               max-w-[620px]
               rounded-[24px]
@@ -255,9 +272,9 @@ export default function Portada({
               py-4
               shadow-[0_18px_55px_rgba(0,0,0,0.22)]
               backdrop-blur-md
-              sm:mt-9
               sm:px-6
               sm:py-5
+              md:py-3
             "
             initial={{
               opacity: 0,
@@ -286,12 +303,13 @@ export default function Portada({
                 tracking-[0.45em]
                 text-white/75
                 sm:text-[9px]
+                md:mb-2
               "
             >
               Faltan
             </p>
 
-            <Countdown targetDate="2027-06-11T00:00:00" />
+            <Countdown targetDate="2027-02-21T00:00:00" />
           </motion.div>
 
           {/* BOTÓN BAJAR */}
@@ -300,10 +318,10 @@ export default function Portada({
             onClick={bajarContenido}
             aria-label="Continuar hacia la invitación"
             className="
-              mt-6
+              mt-2
               flex
-              h-11
-              w-11
+              h-9
+              w-9
               items-center
               justify-center
               rounded-full
@@ -317,7 +335,7 @@ export default function Portada({
               hover:border-[#E6C98D]
               hover:bg-[#E6C98D]
               hover:text-[#433A34]
-              sm:mt-8
+              md:mt-3
             "
             initial={{
               opacity: 0,
@@ -326,7 +344,7 @@ export default function Portada({
               mostrarContenido
                 ? {
                     opacity: 1,
-                    y: [0, 6, 0],
+                    y: [0, 4, 0],
                   }
                 : {
                     opacity: 0,
