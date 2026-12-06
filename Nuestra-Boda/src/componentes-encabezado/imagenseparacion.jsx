@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 // ==========================================
 
 const imagenConfig = {
-  src: "/final.jpeg",
+  src: "/finalv.jpeg",
 
   mobile: "50% 35%",
   tablet: "50% 45%",
