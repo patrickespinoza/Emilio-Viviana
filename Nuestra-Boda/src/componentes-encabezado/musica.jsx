@@ -69,7 +69,7 @@ function DiscoVinilo() {
             items-center justify-center
             rounded-full
             border border-[#FCFCF7]
-            bg-[#92A779]
+            bg-[#C8D4AE]
           "
         >
           <div className="absolute inset-[7px] rounded-full border border-[#FCFCF7]/60" />
@@ -107,7 +107,7 @@ function OndasMusicales() {
             delay: i * 0.07,
             ease: "easeInOut",
           }}
-          className="w-px origin-center bg-[#FCFCF7]"
+          className="w-px origin-center bg-[#26351F]/70"
           style={{ height: altura }}
         />
       ))}
@@ -265,7 +265,7 @@ export default function Musica({ onContinuar }) {
               fixed inset-0 z-[9999]
               flex items-center justify-center
               overflow-hidden
-              bg-[#92A779]
+              bg-[#C8D4AE]
               px-4 py-5
               text-[#26351F]
             "
@@ -276,7 +276,7 @@ export default function Musica({ onContinuar }) {
               className="
                 pointer-events-none
                 absolute inset-3
-                border border-[#FCFCF7]/65
+                border border-[#FCFCF7]/90
                 sm:inset-6
               "
             />
@@ -426,11 +426,11 @@ export default function Musica({ onContinuar }) {
               {/* SEPARADOR CLÁSICO */}
 
               <div className="mt-4 flex items-center gap-3">
-                <span className="h-px w-10 bg-[#FCFCF7]/80" />
+                <span className="h-px w-10 bg-[#26351F]/40" />
 
-                <span className="h-1.5 w-1.5 rotate-45 border border-[#FCFCF7]" />
+                <span className="h-1.5 w-1.5 rotate-45 border border-[#26351F]/60" />
 
-                <span className="h-px w-10 bg-[#FCFCF7]/80" />
+                <span className="h-px w-10 bg-[#26351F]/40" />
               </div>
             </motion.div>
           </motion.div>
@@ -473,7 +473,7 @@ export default function Musica({ onContinuar }) {
                 items-center justify-center
                 rounded-full
                 border border-[#FCFCF7]/80
-                bg-[#92A779]
+                bg-[#C8D4AE]
                 text-[#26351F]
                 transition-colors duration-300
                 hover:bg-[#E5EAD9]
@@ -501,7 +501,7 @@ export default function Musica({ onContinuar }) {
                 items-center justify-center
                 rounded-full
                 border border-[#FCFCF7]/80
-                bg-[#92A779]
+                bg-[#C8D4AE]
                 text-[#26351F]
                 transition-colors duration-300
                 hover:bg-[#E5EAD9]

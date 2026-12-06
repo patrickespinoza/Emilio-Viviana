@@ -58,7 +58,9 @@ const fadeUp = {
 // ==========================================
 
 function Separador({ claro = false }) {
-  const color = claro ? "#FCFCF7" : "#92A779";
+  const color = claro
+    ? "#26351F80"
+    : "#C8D4AE";
 
   return (
     <div
@@ -171,7 +173,7 @@ export default function AlbumCompartido() {
         className="
           relative isolate
           w-full overflow-hidden
-          bg-[#92A779]
+          bg-[#C8D4AE]
           px-5 py-20
           text-[#26351F]
           sm:px-8 sm:py-24
@@ -184,7 +186,7 @@ export default function AlbumCompartido() {
           className="
             pointer-events-none
             absolute inset-3
-            border border-[#FCFCF7]/65
+            border border-[#FCFCF7]/90
             sm:inset-5
             md:inset-7
           "
@@ -196,7 +198,7 @@ export default function AlbumCompartido() {
           className="
             pointer-events-none
             absolute inset-[18px]
-            border border-[#FCFCF7]/30
+            border border-[#FCFCF7]/50
             sm:inset-7
             md:inset-9
           "
@@ -236,6 +238,7 @@ export default function AlbumCompartido() {
                 items-center justify-center
                 rounded-full
                 border border-[#FCFCF7]
+                bg-[#FCFCF7]
                 text-[#26351F]
                 sm:h-[76px] sm:w-[76px]
               "
@@ -466,7 +469,7 @@ export default function AlbumCompartido() {
                 relative my-auto
                 w-full max-w-[420px]
                 overflow-hidden
-                border border-[#92A779]
+                border border-[#C8D4AE]
                 bg-[#FCFCF7]
                 text-[#26351F]
               "
@@ -499,7 +502,7 @@ export default function AlbumCompartido() {
                 className="
                   pointer-events-none
                   absolute inset-3 z-10
-                  border border-[#92A779]/45
+                  border border-[#C8D4AE]
                 "
               />
 
@@ -515,11 +518,11 @@ export default function AlbumCompartido() {
                   flex h-9 w-9
                   items-center justify-center
                   rounded-full
-                  border border-[#92A779]
+                  border border-[#C8D4AE]
                   bg-[#FCFCF7]
                   text-[#26351F]
                   transition-colors
-                  hover:bg-[#92A779]
+                  hover:bg-[#C8D4AE]
                 "
               >
                 <X
@@ -548,8 +551,8 @@ export default function AlbumCompartido() {
                     mx-auto flex h-14 w-14
                     items-center justify-center
                     rounded-full
-                    border border-[#92A779]
-                    bg-[#92A779]
+                    border border-[#C8D4AE]
+                    bg-[#C8D4AE]
                     text-[#26351F]
                   "
                 >
@@ -629,8 +632,8 @@ export default function AlbumCompartido() {
                       inline-flex
                       items-center justify-center
                       gap-2
-                      border border-[#92A779]
-                      bg-[#92A779]
+                      border border-[#C8D4AE]
+                      bg-[#C8D4AE]
                       px-6 py-3
                       text-[9px]
                       font-medium
@@ -658,7 +661,7 @@ export default function AlbumCompartido() {
                 <div
                   className="
                     mt-7
-                    border-t border-[#92A779]/40
+                    border-t border-[#C8D4AE]
                     pt-6
                   "
                 >
@@ -682,8 +685,8 @@ export default function AlbumCompartido() {
                       flex items-center
                       justify-between
                       gap-2
-                      border border-[#92A779]
-                      bg-[#92A779]/15
+                      border border-[#C8D4AE]
+                      bg-[#C8D4AE]/30
                       px-4 py-3
                     "
                   >
@@ -711,11 +714,11 @@ export default function AlbumCompartido() {
                       className="
                         flex h-9 w-9 shrink-0
                         items-center justify-center
-                        border border-[#92A779]
+                        border border-[#C8D4AE]
                         bg-[#FCFCF7]
                         text-[#26351F]
                         transition-colors
-                        hover:bg-[#92A779]
+                        hover:bg-[#C8D4AE]
                       "
                     >
                       {copiado ? (
@@ -750,7 +753,7 @@ export default function AlbumCompartido() {
                 <div
                   className="
                     mt-5
-                    border-t border-[#92A779]/40
+                    border-t border-[#C8D4AE]
                     pt-6
                   "
                 >
@@ -770,7 +773,7 @@ export default function AlbumCompartido() {
                     className="
                       mx-auto mt-4
                       w-fit
-                      border border-[#92A779]
+                      border border-[#C8D4AE]
                       bg-white p-3
                     "
                   >

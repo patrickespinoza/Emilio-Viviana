@@ -15,7 +15,8 @@ import {
 // CONFIGURACIÓN
 // ==========================================
 
-const API_URL = "https://script.google.com/macros/s/AKfycbx9919chtybG6wbza4qRh8pBCTUDfR_-9l2vos9hTGdc3A-eOx4Xvx2QGpWNgJlKtHg/exec";
+const API_URL =
+  "https://script.google.com/macros/s/AKfycbx9919chtybG6wbza4qRh8pBCTUDfR_-9l2vos9hTGdc3A-eOx4Xvx2QGpWNgJlKtHg/exec";
 
 const FUENTE_SERIF = {
   fontFamily: "'Cormorant Garamond', Georgia, serif",
@@ -54,11 +55,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#FCFCF7] sm:w-20" />
+      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#FCFCF7]" />
+      <span className="h-2 w-2 rotate-45 border border-[#26351F]/50" />
 
-      <span className="h-px w-12 bg-[#FCFCF7] sm:w-20" />
+      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
     </div>
   );
 }
@@ -78,7 +79,7 @@ const ESTILO_LABEL = `
 
 const ESTILO_INPUT = `
   w-full
-  border border-[#92A779]/70
+  border border-[#C8D4AE]
   bg-[#FCFCF7]
   py-4 pl-12 pr-4
   text-base
@@ -283,7 +284,7 @@ export default function Confirmacion() {
       className="
         relative isolate
         w-full overflow-hidden
-        bg-[#92A779]
+        bg-[#C8D4AE]
         px-6 py-20
         text-[#26351F]
         sm:px-8 sm:py-24
@@ -298,7 +299,7 @@ export default function Confirmacion() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#FCFCF7]/70
+          border border-[#FCFCF7]/90
           sm:inset-5
           md:inset-7
         "
@@ -308,7 +309,7 @@ export default function Confirmacion() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#FCFCF7]/35
+          border border-[#FCFCF7]/50
           sm:inset-7
           md:inset-9
         "
@@ -447,7 +448,7 @@ export default function Confirmacion() {
             className="
               pointer-events-none
               absolute inset-2
-              border border-[#92A779]/55
+              border border-[#C8D4AE]
             "
           />
 
@@ -569,8 +570,8 @@ export default function Confirmacion() {
                         duration-300
                         ${
                           seleccionado
-                            ? "border-[#26351F] bg-[#92A779] text-[#26351F]"
-                            : "border-[#92A779]/70 bg-[#FCFCF7] text-[#26351F] hover:bg-[#E5EAD9]"
+                            ? "border-[#26351F] bg-[#C8D4AE] text-[#26351F]"
+                            : "border-[#C8D4AE] bg-[#FCFCF7] text-[#26351F] hover:bg-[#E5EAD9]"
                         }
                       `}
                     >
@@ -585,7 +586,7 @@ export default function Confirmacion() {
                           ${
                             seleccionado
                               ? "border-[#FCFCF7] bg-[#FCFCF7]"
-                              : "border-[#92A779]"
+                              : "border-[#C8D4AE]"
                           }
                         `}
                       >
@@ -627,7 +628,7 @@ export default function Confirmacion() {
 
             {/* ==================================
                 NÚMERO DE PERSONAS
-                CAMPO ABIERTO SIN LÍMITE PREESTABLECIDO
+                CAMPO ABIERTO
             ================================== */}
 
             <AnimatePresence initial={false}>
@@ -853,7 +854,7 @@ export default function Confirmacion() {
                       items-center
                       justify-center
                       gap-3
-                      border border-[#92A779]
+                      border border-[#C8D4AE]
                       bg-[#E5EAD9]
                       px-4 py-6
                       text-center
@@ -866,7 +867,7 @@ export default function Confirmacion() {
                         items-center
                         justify-center
                         rounded-full
-                        bg-[#92A779]
+                        bg-[#C8D4AE]
                         text-[#26351F]
                       "
                     >
@@ -917,8 +918,8 @@ export default function Confirmacion() {
                 items-center
                 justify-center
                 gap-3
-                border border-[#92A779]
-                bg-[#92A779]
+                border border-[#C8D4AE]
+                bg-[#C8D4AE]
                 px-4 py-4
                 text-[10px]
                 font-medium

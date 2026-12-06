@@ -86,11 +86,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
+      <span className="h-2 w-2 rotate-45 border border-[#C8D4AE]" />
 
-      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
     </div>
   );
 }
@@ -123,7 +123,7 @@ const ItinerarioPremium = () => {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#92A779]/70
+          border border-[#C8D4AE]
           sm:inset-5
           md:inset-7
         "
@@ -135,7 +135,7 @@ const ItinerarioPremium = () => {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#92A779]/30
+          border border-[#C8D4AE]/60
           sm:inset-7
           md:inset-9
         "
@@ -267,7 +267,7 @@ const ItinerarioPremium = () => {
                       left-[33.5px]
                       top-[34px]
                       w-px
-                      bg-[#92A779]
+                      bg-[#C8D4AE]
                       sm:bottom-[-43px]
                       sm:left-[42.5px]
                       sm:top-[43px]
@@ -301,8 +301,8 @@ const ItinerarioPremium = () => {
                     flex h-[68px] w-[68px]
                     items-center justify-center
                     rounded-full
-                    border border-[#92A779]
-                    bg-[#92A779]
+                    border border-[#C8D4AE]
+                    bg-[#C8D4AE]
                     text-[#26351F]
                     sm:h-[86px] sm:w-[86px]
                   "
@@ -424,7 +424,7 @@ const ItinerarioPremium = () => {
           <span
             className="
               h-px w-16
-              bg-[#92A779]
+              bg-[#C8D4AE]
             "
           />
 

@@ -20,7 +20,7 @@ export default function Vestimenta() {
       {/* IMAGEN DEL CÓDIGO DE VESTIMENTA */}
 
       <motion.img
-        src="/dresscode.png"
+        src="/dresscode2.png"
         alt="Código de vestimenta formal. El blanco y verde olivo se reservan para la novia y las damas de honor."
         initial={{
           opacity: 0,

@@ -62,11 +62,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#92A779] sm:w-16" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-16" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
+      <span className="h-2 w-2 rotate-45 border border-[#C8D4AE]" />
 
-      <span className="h-px w-12 bg-[#92A779] sm:w-16" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-16" />
     </div>
   );
 }
@@ -181,7 +181,7 @@ export default function Regalos() {
           className="
             pointer-events-none
             absolute inset-3
-            border border-[#92A779]/70
+            border border-[#C8D4AE]
             sm:inset-5
             md:inset-7
           "
@@ -193,7 +193,7 @@ export default function Regalos() {
           className="
             pointer-events-none
             absolute inset-[18px]
-            border border-[#92A779]/30
+            border border-[#C8D4AE]/60
             sm:inset-7
             md:inset-9
           "
@@ -232,8 +232,8 @@ export default function Regalos() {
                 flex h-16 w-16
                 items-center justify-center
                 rounded-full
-                border border-[#92A779]
-                bg-[#92A779]
+                border border-[#C8D4AE]
+                bg-[#C8D4AE]
                 text-[#26351F]
                 sm:h-[76px] sm:w-[76px]
               "
@@ -311,7 +311,7 @@ export default function Regalos() {
               mx-auto mt-12
               grid w-full max-w-4xl
               grid-cols-1
-              divide-y divide-[#92A779]/50
+              divide-y divide-[#C8D4AE]
               sm:mt-16
               md:grid-cols-2
               md:divide-x md:divide-y-0
@@ -352,7 +352,7 @@ export default function Regalos() {
                     flex h-16 w-16
                     items-center justify-center
                     rounded-full
-                    bg-[#92A779]
+                    bg-[#C8D4AE]
                   "
                 >
                   <Gift
@@ -364,7 +364,7 @@ export default function Regalos() {
                 <span
                   className="
                     h-10 w-px
-                    bg-[#92A779]/60
+                    bg-[#C8D4AE]
                   "
                 />
 
@@ -373,7 +373,7 @@ export default function Regalos() {
                     flex h-16 w-16
                     items-center justify-center
                     rounded-full
-                    bg-[#92A779]
+                    bg-[#C8D4AE]
                   "
                 >
                   <Mail
@@ -401,7 +401,7 @@ export default function Regalos() {
               <span
                 className="
                   mt-4 h-px w-12
-                  bg-[#92A779]
+                  bg-[#C8D4AE]
                 "
               />
 
@@ -462,7 +462,7 @@ export default function Regalos() {
                   flex h-16 w-16
                   items-center justify-center
                   rounded-full
-                  bg-[#92A779]
+                  bg-[#C8D4AE]
                   text-[#26351F]
                 "
               >
@@ -490,7 +490,7 @@ export default function Regalos() {
               <span
                 className="
                   mt-4 h-px w-12
-                  bg-[#92A779]
+                  bg-[#C8D4AE]
                 "
               />
 
@@ -522,8 +522,8 @@ export default function Regalos() {
                   inline-flex
                   items-center justify-center
                   gap-3
-                  border border-[#92A779]
-                  bg-[#92A779]
+                  border border-[#C8D4AE]
+                  bg-[#C8D4AE]
                   px-6 py-4
                   text-[10px]
                   font-medium uppercase
@@ -627,7 +627,7 @@ export default function Regalos() {
                 relative my-auto
                 w-full max-w-[460px]
                 overflow-hidden
-                border border-[#92A779]
+                border border-[#C8D4AE]
                 bg-[#FCFCF7]
                 text-[#26351F]
               "
@@ -660,7 +660,7 @@ export default function Regalos() {
                 className="
                   pointer-events-none
                   absolute inset-3 z-10
-                  border border-[#92A779]/45
+                  border border-[#C8D4AE]
                 "
               />
 
@@ -678,11 +678,11 @@ export default function Regalos() {
                   flex h-9 w-9
                   items-center justify-center
                   rounded-full
-                  border border-[#92A779]
+                  border border-[#C8D4AE]
                   bg-[#FCFCF7]
                   text-[#26351F]
                   transition-colors
-                  hover:bg-[#92A779]
+                  hover:bg-[#C8D4AE]
                 "
               >
                 <X
@@ -711,8 +711,8 @@ export default function Regalos() {
                     mx-auto flex h-14 w-14
                     items-center justify-center
                     rounded-full
-                    border border-[#92A779]
-                    bg-[#92A779]
+                    border border-[#C8D4AE]
+                    bg-[#C8D4AE]
                     text-[#26351F]
                   "
                 >
@@ -760,8 +760,8 @@ export default function Regalos() {
                   className="
                     relative mt-8
                     overflow-hidden
-                    border border-[#92A779]
-                    bg-[#92A779]
+                    border border-[#C8D4AE]
+                    bg-[#C8D4AE]
                     px-5 py-7
                     text-left text-[#26351F]
                     sm:px-7
@@ -773,7 +773,7 @@ export default function Regalos() {
                     className="
                       pointer-events-none
                       absolute inset-2
-                      border border-[#FCFCF7]/65
+                      border border-[#FCFCF7]/90
                     "
                   />
 
@@ -852,7 +852,7 @@ export default function Regalos() {
                     className="
                       relative mt-6
                       border-t
-                      border-[#FCFCF7]/65
+                      border-[#FCFCF7]/90
                       pt-5
                     "
                   >

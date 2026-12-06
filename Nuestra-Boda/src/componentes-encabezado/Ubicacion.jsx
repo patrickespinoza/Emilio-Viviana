@@ -77,11 +77,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#92A779]" />
+      <span className="h-2 w-2 rotate-45 border border-[#C8D4AE]" />
 
-      <span className="h-px w-12 bg-[#92A779] sm:w-20" />
+      <span className="h-px w-12 bg-[#C8D4AE] sm:w-20" />
     </div>
   );
 }
@@ -119,8 +119,8 @@ function Evento({ evento, index }) {
           flex h-[68px] w-[68px]
           items-center justify-center
           rounded-full
-          border border-[#92A779]
-          bg-[#92A779]
+          border border-[#C8D4AE]
+          bg-[#C8D4AE]
           text-[#26351F]
           sm:h-[76px] sm:w-[76px]
         "
@@ -175,7 +175,7 @@ function Evento({ evento, index }) {
       <span
         className="
           mt-5 h-px w-10
-          bg-[#92A779]
+          bg-[#C8D4AE]
         "
       />
 
@@ -193,8 +193,8 @@ function Evento({ evento, index }) {
           min-w-[200px]
           items-center justify-center
           gap-3
-          border border-[#92A779]
-          bg-[#92A779]
+          border border-[#C8D4AE]
+          bg-[#C8D4AE]
           px-6 py-3.5
           text-[10px]
           font-medium
@@ -202,7 +202,7 @@ function Evento({ evento, index }) {
           tracking-[0.18em]
           text-[#26351F]
           transition-colors duration-300
-          hover:border-[#92A779]
+          hover:border-[#C8D4AE]
           hover:bg-[#E5EAD9]
         "
         style={FUENTE_TEXTO}
@@ -252,7 +252,7 @@ export default function DireccionEvento() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#92A779]/70
+          border border-[#C8D4AE]
           sm:inset-5
           md:inset-7
         "
@@ -264,7 +264,7 @@ export default function DireccionEvento() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#92A779]/30
+          border border-[#C8D4AE]/60
           sm:inset-7
           md:inset-9
         "
@@ -366,7 +366,7 @@ export default function DireccionEvento() {
             <span
               className="
                 h-px w-10
-                bg-[#92A779]
+                bg-[#C8D4AE]
                 sm:w-16
               "
             />
@@ -387,7 +387,7 @@ export default function DireccionEvento() {
             <span
               className="
                 h-px w-10
-                bg-[#92A779]
+                bg-[#C8D4AE]
                 sm:w-16
               "
             />
@@ -421,8 +421,8 @@ export default function DireccionEvento() {
             mx-auto mt-10
             grid w-full max-w-3xl
             grid-cols-1
-            divide-y divide-[#92A779]/50
-            border-y border-[#92A779]/50
+            divide-y divide-[#C8D4AE]/80
+            border-y border-[#C8D4AE]/80
             md:mt-14
             md:grid-cols-2
             md:divide-x md:divide-y-0

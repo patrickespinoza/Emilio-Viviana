@@ -44,11 +44,11 @@ function Separador() {
       className="flex items-center justify-center gap-4"
       aria-hidden="true"
     >
-      <span className="h-px w-12 bg-[#FCFCF7]/80 sm:w-20" />
+      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
 
-      <span className="h-2 w-2 rotate-45 border border-[#FCFCF7]" />
+      <span className="h-2 w-2 rotate-45 border border-[#26351F]/60" />
 
-      <span className="h-px w-12 bg-[#FCFCF7]/80 sm:w-20" />
+      <span className="h-px w-12 bg-[#26351F]/40 sm:w-20" />
     </div>
   );
 }
@@ -65,7 +65,7 @@ export default function NuestraHistoria() {
         relative isolate
         w-full
         overflow-hidden
-        bg-[#92A779]
+        bg-[#C8D4AE]
         px-5 py-20
         text-[#26351F]
         sm:px-8 sm:py-24
@@ -82,7 +82,7 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-3
-          border border-[#FCFCF7]/65
+          border border-[#FCFCF7]/90
           sm:inset-5
           md:inset-7
         "
@@ -94,7 +94,7 @@ export default function NuestraHistoria() {
         className="
           pointer-events-none
           absolute inset-[18px]
-          border border-[#FCFCF7]/30
+          border border-[#FCFCF7]/50
           sm:inset-7
           md:inset-9
         "
@@ -138,6 +138,7 @@ export default function NuestraHistoria() {
               items-center justify-center
               rounded-full
               border border-[#FCFCF7]
+              bg-[#FCFCF7]
               text-[#26351F]
               sm:h-14 sm:w-14
             "
@@ -238,7 +239,7 @@ export default function NuestraHistoria() {
               className="
                 pointer-events-none
                 absolute inset-[6px]
-                border border-[#92A779]/60
+                border border-[#C8D4AE]
                 sm:inset-2
                 md:inset-3
               "
@@ -252,7 +253,7 @@ export default function NuestraHistoria() {
                 absolute left-[6px] top-[6px]
                 h-6 w-6
                 border-l border-t
-                border-[#92A779]
+                border-[#C8D4AE]
                 sm:left-2 sm:top-2
                 md:left-3 md:top-3
               "
@@ -266,7 +267,7 @@ export default function NuestraHistoria() {
                 absolute right-[6px] top-[6px]
                 h-6 w-6
                 border-r border-t
-                border-[#92A779]
+                border-[#C8D4AE]
                 sm:right-2 sm:top-2
                 md:right-3 md:top-3
               "
@@ -280,7 +281,7 @@ export default function NuestraHistoria() {
                 absolute bottom-[6px] left-[6px]
                 h-6 w-6
                 border-b border-l
-                border-[#92A779]
+                border-[#C8D4AE]
                 sm:bottom-2 sm:left-2
                 md:bottom-3 md:left-3
               "
@@ -294,7 +295,7 @@ export default function NuestraHistoria() {
                 absolute bottom-[6px] right-[6px]
                 h-6 w-6
                 border-b border-r
-                border-[#92A779]
+                border-[#C8D4AE]
                 sm:bottom-2 sm:right-2
                 md:bottom-3 md:right-3
               "
@@ -338,7 +339,7 @@ export default function NuestraHistoria() {
           <span
             className="
               h-px w-16
-              bg-[#FCFCF7]/80
+              bg-[#26351F]/40
             "
           />
 
