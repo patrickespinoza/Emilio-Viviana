@@ -15,11 +15,26 @@ import {
 // DATOS BANCARIOS
 // ==========================================
 
-const DATOS_BANCARIOS = {
-  banco: "Banorte",
-  titular: "Emilio De León",
-  cuenta: "4189143335632942",
-};
+const DATOS_BANCARIOS = [
+  {
+    id: "emilio",
+    banco: "Banorte",
+    titular: "Emilio De León",
+    cuenta: "4189143335632942",
+    tipo: "Número para transferencias",
+    boton: "Copiar número",
+    mensajeCopiado: "Número copiado",
+  },
+  {
+    id: "viviana",
+    banco: "Nu Bank",
+    titular: "Viviana Azuara",
+    cuenta: "638180010199932167",
+    tipo: "CLABE interbancaria",
+    boton: "Copiar CLABE",
+    mensajeCopiado: "CLABE copiada",
+  },
+];
 
 // ==========================================
 // TIPOGRAFÍAS
@@ -72,31 +87,26 @@ function Separador() {
 }
 
 // ==========================================
-// COMPONENTE PRINCIPAL
+// TARJETA BANCARIA
 // ==========================================
 
-export default function Regalos() {
-  const [mostrarModal, setMostrarModal] = useState(false);
+function TarjetaBancaria({ datos }) {
   const [copiado, setCopiado] = useState(false);
   const [errorCopia, setErrorCopia] = useState(false);
 
-  // ==========================================
   // FORMATEAR NÚMERO
-  // ==========================================
 
-  const cuentaFormateada = DATOS_BANCARIOS.cuenta
+  const cuentaFormateada = datos.cuenta
     .replace(/\D/g, "")
     .replace(/(.{4})/g, "$1 ")
     .trim();
 
-  // ==========================================
-  // COPIAR DATOS BANCARIOS
-  // ==========================================
+  // COPIAR CUENTA O CLABE
 
   const copiarCuenta = async () => {
     try {
       await navigator.clipboard.writeText(
-        DATOS_BANCARIOS.cuenta
+        datos.cuenta.replace(/\D/g, "")
       );
 
       setCopiado(true);
@@ -116,6 +126,206 @@ export default function Regalos() {
 
     return () => clearTimeout(timer);
   }, [copiado]);
+
+  return (
+    <div className="w-full">
+      <div
+        className="
+          relative
+          overflow-hidden
+          border border-[#C8D4AE]
+          bg-[#C8D4AE]
+          px-5 py-7
+          text-left text-[#26351F]
+          sm:px-7
+        "
+      >
+        {/* MARCO DE LA TARJETA */}
+
+        <div
+          className="
+            pointer-events-none
+            absolute inset-2
+            border border-white/90
+          "
+        />
+
+        {/* BANCO */}
+
+        <div
+          className="
+            relative
+            flex items-start
+            justify-between gap-4
+          "
+        >
+          <div>
+            <p
+              className="
+                text-[9px]
+                uppercase
+                tracking-[0.25em]
+                text-[#26351F]
+              "
+              style={FUENTE_TEXTO}
+            >
+              Banco
+            </p>
+
+            <p
+              className="
+                mt-2
+                text-3xl
+                font-medium
+              "
+              style={FUENTE_SERIF}
+            >
+              {datos.banco}
+            </p>
+          </div>
+
+          <Landmark
+            size={26}
+            strokeWidth={1.2}
+            className="text-[#26351F]"
+          />
+        </div>
+
+        {/* TITULAR */}
+
+        <div className="relative mt-7">
+          <p
+            className="
+              text-[9px]
+              uppercase
+              tracking-[0.25em]
+              text-[#26351F]
+            "
+            style={FUENTE_TEXTO}
+          >
+            Titular
+          </p>
+
+          <p
+            className="
+              mt-2 text-sm
+              uppercase
+              tracking-[0.12em]
+              sm:text-base
+            "
+            style={FUENTE_TEXTO}
+          >
+            {datos.titular}
+          </p>
+        </div>
+
+        {/* NÚMERO O CLABE */}
+
+        <div
+          className="
+            relative mt-6
+            border-t border-white/90
+            pt-5
+          "
+        >
+          <p
+            className="
+              text-[9px]
+              uppercase
+              tracking-[0.2em]
+              text-[#26351F]
+            "
+            style={FUENTE_TEXTO}
+          >
+            {datos.tipo}
+          </p>
+
+          <p
+            className="
+              mt-3
+              select-all
+              break-words
+              font-mono
+              text-[clamp(0.8rem,3.4vw,1.05rem)]
+              tracking-[0.02em]
+              text-[#26351F]
+            "
+          >
+            {cuentaFormateada}
+          </p>
+        </div>
+
+        {/* BOTÓN COPIAR */}
+
+        <button
+          type="button"
+          onClick={copiarCuenta}
+          aria-label={`${datos.boton} de ${datos.titular}`}
+          className="
+            relative mt-6
+            flex w-full
+            items-center justify-center
+            gap-3
+            border border-white
+            bg-white
+            px-4 py-3
+            text-[10px]
+            font-medium uppercase
+            tracking-[0.15em]
+            text-[#26351F]
+            transition-colors
+            duration-300
+            hover:bg-[#E5EAD9]
+          "
+          style={FUENTE_TEXTO}
+        >
+          {copiado ? (
+            <>
+              <Check size={17} />
+              {datos.mensajeCopiado}
+            </>
+          ) : (
+            <>
+              <Copy
+                size={16}
+                strokeWidth={1.5}
+              />
+
+              {datos.boton}
+            </>
+          )}
+        </button>
+      </div>
+
+      {/* MENSAJE DE COPIADO */}
+
+      <p
+        aria-live="polite"
+        className="
+          mt-2 min-h-[18px]
+          text-center
+          text-[10px]
+          text-[#26351F]
+        "
+        style={FUENTE_TEXTO}
+      >
+        {copiado
+          ? "¡Datos copiados correctamente!"
+          : errorCopia
+          ? "Selecciona el número para copiarlo manualmente."
+          : ""}
+      </p>
+    </div>
+  );
+}
+
+// ==========================================
+// COMPONENTE PRINCIPAL
+// ==========================================
+
+export default function Regalos() {
+  const [mostrarModal, setMostrarModal] =
+    useState(false);
 
   // ==========================================
   // BLOQUEAR SCROLL DEL FONDO
@@ -152,8 +362,6 @@ export default function Regalos() {
   }, [mostrarModal]);
 
   const abrirModal = () => {
-    setCopiado(false);
-    setErrorCopia(false);
     setMostrarModal(true);
   };
 
@@ -168,7 +376,7 @@ export default function Regalos() {
         className="
           relative isolate
           w-full overflow-hidden
-          bg-[#FCFCF7]
+          bg-white
           px-6 py-20
           text-[#26351F]
           sm:px-8 sm:py-24
@@ -628,7 +836,7 @@ export default function Regalos() {
                 w-full max-w-[460px]
                 overflow-hidden
                 border border-[#C8D4AE]
-                bg-[#FCFCF7]
+                bg-white
                 text-[#26351F]
               "
               initial={{
@@ -679,7 +887,7 @@ export default function Regalos() {
                   items-center justify-center
                   rounded-full
                   border border-[#C8D4AE]
-                  bg-[#FCFCF7]
+                  bg-white
                   text-[#26351F]
                   transition-colors
                   hover:bg-[#C8D4AE]
@@ -753,192 +961,55 @@ export default function Regalos() {
                 </div>
 
                 {/* ==================================
-                    TARJETA BANCARIA
+                    MENSAJE DE LAS CUENTAS
+                ================================== */}
+
+                <p
+                  className="
+                    mt-5
+                    text-[1.15rem]
+                    italic leading-relaxed
+                    text-[#26351F]
+                  "
+                  style={FUENTE_SERIF}
+                >
+                  Puedes realizar tu transferencia
+                  a cualquiera de las siguientes cuentas.
+                </p>
+
+                {/* ==================================
+                    TARJETAS BANCARIAS
+                    EMILIO Y VIVIANA
                 ================================== */}
 
                 <div
                   className="
-                    relative mt-8
-                    overflow-hidden
-                    border border-[#C8D4AE]
-                    bg-[#C8D4AE]
-                    px-5 py-7
-                    text-left text-[#26351F]
-                    sm:px-7
+                    mt-7
+                    flex w-full
+                    flex-col
+                    gap-4
                   "
                 >
-                  {/* MARCO DE LA TARJETA */}
-
-                  <div
-                    className="
-                      pointer-events-none
-                      absolute inset-2
-                      border border-[#FCFCF7]/90
-                    "
-                  />
-
-                  {/* BANCO */}
-
-                  <div
-                    className="
-                      relative
-                      flex items-start
-                      justify-between gap-4
-                    "
-                  >
-                    <div>
-                      <p
-                        className="
-                          text-[9px]
-                          uppercase
-                          tracking-[0.25em]
-                          text-[#26351F]
-                        "
-                        style={FUENTE_TEXTO}
-                      >
-                        Banco
-                      </p>
-
-                      <p
-                        className="
-                          mt-2
-                          text-3xl
-                          font-medium
-                        "
-                        style={FUENTE_SERIF}
-                      >
-                        {DATOS_BANCARIOS.banco}
-                      </p>
-                    </div>
-
-                    <Landmark
-                      size={26}
-                      strokeWidth={1.2}
-                      className="text-[#26351F]"
+                  {DATOS_BANCARIOS.map((datos) => (
+                    <TarjetaBancaria
+                      key={datos.id}
+                      datos={datos}
                     />
-                  </div>
-
-                  {/* TITULAR */}
-
-                  <div className="relative mt-7">
-                    <p
-                      className="
-                        text-[9px]
-                        uppercase
-                        tracking-[0.25em]
-                        text-[#26351F]
-                      "
-                      style={FUENTE_TEXTO}
-                    >
-                      Titular
-                    </p>
-
-                    <p
-                      className="
-                        mt-2 text-sm
-                        uppercase
-                        tracking-[0.12em]
-                        sm:text-base
-                      "
-                      style={FUENTE_TEXTO}
-                    >
-                      {DATOS_BANCARIOS.titular}
-                    </p>
-                  </div>
-
-                  {/* NÚMERO PARA TRANSFERENCIAS */}
-
-                  <div
-                    className="
-                      relative mt-6
-                      border-t
-                      border-[#FCFCF7]/90
-                      pt-5
-                    "
-                  >
-                    <p
-                      className="
-                        text-[9px]
-                        uppercase
-                        tracking-[0.2em]
-                        text-[#26351F]
-                      "
-                      style={FUENTE_TEXTO}
-                    >
-                      Número para transferencias
-                    </p>
-
-                    <p
-                      className="
-                        mt-3
-                        select-all
-                        break-words
-                        font-mono
-                        text-[clamp(0.85rem,3.7vw,1.15rem)]
-                        tracking-[0.04em]
-                        text-[#26351F]
-                      "
-                    >
-                      {cuentaFormateada}
-                    </p>
-                  </div>
-
-                  {/* BOTÓN COPIAR */}
-
-                  <button
-                    type="button"
-                    onClick={copiarCuenta}
-                    className="
-                      relative mt-6
-                      flex w-full
-                      items-center justify-center
-                      gap-3
-                      border border-[#FCFCF7]
-                      bg-[#FCFCF7]
-                      px-4 py-3
-                      text-[10px]
-                      font-medium uppercase
-                      tracking-[0.15em]
-                      text-[#26351F]
-                      transition-colors
-                      duration-300
-                      hover:bg-[#E5EAD9]
-                    "
-                    style={FUENTE_TEXTO}
-                  >
-                    {copiado ? (
-                      <>
-                        <Check size={17} />
-                        Número copiado
-                      </>
-                    ) : (
-                      <>
-                        <Copy
-                          size={16}
-                          strokeWidth={1.5}
-                        />
-                        Copiar número
-                      </>
-                    )}
-                  </button>
+                  ))}
                 </div>
 
-                {/* MENSAJE DE COPIADO */}
+                {/* MENSAJE DE VERIFICACIÓN */}
 
                 <p
-                  aria-live="polite"
                   className="
-                    mt-4 min-h-[18px]
-                    text-xs
+                    mt-2
+                    text-[11px]
+                    leading-relaxed
                     text-[#26351F]
                   "
                   style={FUENTE_TEXTO}
                 >
-                  {copiado
-                    ? "¡Número copiado correctamente!"
-                    : errorCopia
-                    ? "Selecciona el número para copiarlo manualmente."
-                    : "Verifica los datos antes de transferir."}
+                  Verifica los datos antes de transferir.
                 </p>
 
                 {/* AGRADECIMIENTO */}
